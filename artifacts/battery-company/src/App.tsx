@@ -1,0 +1,244 @@
+import { type FormEvent, type ReactNode, useState } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Building2, Check, CircuitBoard, Factory, Menu, Radio, ShieldCheck, Thermometer, Truck, X, Zap } from 'lucide-react';
+import { ErrorBoundary } from '@/components/error-boundary';
+import { Toaster } from '@/components/ui/toaster';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import NotFound from '@/pages/not-found';
+import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+
+const queryClient = new QueryClient();
+
+const articles = [
+  {
+    id: 'thermal-window',
+    tag: 'Engineering note',
+    date: '06.12.24',
+    title: 'Why thermal headroom is the new range metric',
+    excerpt: 'A practical look at the difference between a battery that can perform and one that can perform predictably.',
+    read: '8 min read',
+  },
+  {
+    id: 'fleet-uptime',
+    tag: 'Field report',
+    date: '05.28.24',
+    title: 'The hidden cost of an average day in fleet electrification',
+    excerpt: 'What 14 months of duty-cycle data taught our team about designing around the work, not the brochure.',
+    read: '6 min read',
+  },
+  {
+    id: 'second-life',
+    tag: 'Perspective',
+    date: '04.04.24',
+    title: 'Designing a second life before the first one begins',
+    excerpt: 'Circularity is not a take-back program. It is a systems decision made at the cell, module, and software layer.',
+    read: '5 min read',
+  },
+];
+
+const applications = [
+  { icon: Truck, label: 'Commercial fleet', text: 'Keep every route inside the plan — and every plan inside the vehicle.' },
+  { icon: Factory, label: 'Off-highway', text: 'Power the hard shifts, steep grades, and long days that define the job.' },
+  { icon: Building2, label: 'Stationary power', text: 'Make critical infrastructure resilient without making it complicated.' },
+];
+
+type FormState = { name: string; email: string; company: string; interest: string; message: string };
+
+const initialForm: FormState = { name: '', email: '', company: '', interest: '', message: '' };
+
+function scrollToId(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function Logo({ inverse = false }: { inverse?: boolean }) {
+  return (
+    <button type="button" onClick={() => scrollToId('top')} className="group flex items-center gap-3 text-left" data-testid="button-logo">
+      <span className={`relative grid h-9 w-9 place-items-center border ${inverse ? 'border-[#d9f545] bg-[#d9f545]' : 'border-[#202b3f] bg-[#202b3f]'}`}>
+        <span className={`h-4 w-2 border-l-2 border-r-2 ${inverse ? 'border-[#202b3f]' : 'border-[#d9f545]'}`} />
+        <span className={`absolute -right-1 top-2 h-1.5 w-1.5 ${inverse ? 'bg-[#202b3f]' : 'bg-[#d9f545]'}`} />
+      </span>
+      <span className={`text-[15px] font-bold tracking-[.18em] ${inverse ? 'text-[#f3f0e6]' : 'text-[#202b3f]'}`}>VOLTERRA<span className="text-[#d9f545]">/</span></span>
+    </button>
+  );
+}
+
+function BatteryMark() {
+  return (
+    <div className="relative mx-auto h-[370px] w-full max-w-[510px] sm:h-[470px]" aria-label="Abstract battery module diagram" data-testid="graphic-battery-module">
+      <div className="absolute left-1/2 top-1/2 h-[78%] w-[66%] -translate-x-1/2 -translate-y-1/2 rotate-[-7deg] border-2 border-[#202b3f] bg-[#d9f545] shadow-[18px_18px_0_#202b3f] sm:w-[59%]">
+        <div className="absolute -right-[15px] top-[14%] h-[70%] w-3 border-y-2 border-r-2 border-[#202b3f] bg-[#ef765b]" />
+        <div className="absolute inset-x-6 top-8 flex items-start justify-between border-b border-[#202b3f]/30 pb-3">
+          <span className="font-monoish text-[10px] font-bold">VT / CELL 04</span>
+          <span className="h-2 w-2 rounded-full bg-[#ef765b]" />
+        </div>
+        <div className="absolute inset-x-6 bottom-8">
+          <div className="mb-2 flex justify-between font-monoish text-[10px]"><span>ENERGY DENSITY</span><span>241 WH/KG</span></div>
+          <div className="h-2 border border-[#202b3f] p-[2px]"><div className="h-full w-[77%] bg-[#202b3f]" /></div>
+          <div className="mt-5 font-display text-5xl leading-none sm:text-6xl">holds<br /><i>the line.</i></div>
+        </div>
+      </div>
+      <div className="absolute left-[8%] top-[12%] h-20 w-20 border border-[#202b3f]/50 bg-[#f3f0e6]/80 backdrop-blur-sm sm:left-[3%] sm:top-[17%]">
+        <div className="p-3"><Zap size={18} strokeWidth={1.5} /><span className="mt-5 block font-monoish text-[9px]">DC LINK<br />800 V</span></div>
+      </div>
+      <div className="absolute bottom-[12%] right-[2%] border border-[#202b3f]/50 bg-[#f3f0e6]/80 px-3 py-2 backdrop-blur-sm sm:bottom-[14%]">
+        <span className="font-monoish text-[9px]">STATUS / NOMINAL</span>
+        <span className="mt-1 flex items-center gap-2 text-xs font-bold"><span className="h-1.5 w-1.5 rounded-full bg-[#2b866a]" /> ONLINE</span>
+      </div>
+      <svg className="absolute inset-0 -z-0 h-full w-full" viewBox="0 0 500 470" fill="none" aria-hidden="true">
+        <path d="M12 120H108M391 340h95M74 427h142M358 83h100" stroke="#202b3f" strokeWidth="1" strokeDasharray="4 5" opacity=".38" />
+        <circle cx="12" cy="120" r="3" fill="#ef765b" /><circle cx="486" cy="340" r="3" fill="#ef765b" />
+        <path d="M85 185c40-34 50-47 73-78" stroke="#202b3f" strokeWidth="1" opacity=".4" />
+      </svg>
+    </div>
+  );
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const nav = [
+    ['Technology', 'technology'],
+    ['Applications', 'applications'],
+    ['Insights', 'insights'],
+    ['Company', 'company'],
+  ];
+  const go = (id: string) => { setOpen(false); scrollToId(id); };
+  return (
+    <header className="absolute left-0 right-0 top-0 z-40" data-testid="header-main">
+      <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
+        <Logo />
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
+          {nav.map(([label, id]) => <button type="button" key={id} onClick={() => go(id)} className="text-[12px] font-semibold tracking-[.08em] text-[#465267] transition-colors hover:text-[#202b3f]" data-testid={`button-nav-${id}`}>{label}</button>)}
+        </nav>
+        <button type="button" onClick={() => go('contact')} className="hidden items-center gap-2 bg-[#202b3f] px-4 py-2.5 text-[11px] font-bold tracking-[.1em] text-[#f3f0e6] transition-transform hover:-translate-y-0.5 md:flex" data-testid="button-header-contact">START A CONVERSATION <ArrowUpRight size={14} /></button>
+        <button type="button" onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center border border-[#202b3f]/20 text-[#202b3f] md:hidden" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} data-testid="button-mobile-menu">{open ? <X size={19} /> : <Menu size={19} />}</button>
+      </div>
+      {open && <div className="mx-4 border border-[#202b3f]/20 bg-[#f3f0e6] p-4 shadow-lg md:hidden" data-testid="menu-mobile"><div className="flex flex-col gap-1">{nav.map(([label, id]) => <button type="button" key={id} onClick={() => go(id)} className="border-b border-[#202b3f]/10 px-2 py-3 text-left text-sm font-semibold">{label}</button>)}<button type="button" onClick={() => go('contact')} className="mt-3 flex items-center justify-between bg-[#202b3f] px-3 py-3 text-left text-xs font-bold tracking-wider text-[#f3f0e6]">START A CONVERSATION <ArrowUpRight size={15} /></button></div></div>}
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="grid-paper relative min-h-[720px] overflow-hidden border-b border-[#202b3f]/20 pt-28 lg:min-h-[800px] lg:pt-32" data-testid="section-hero">
+      <div className="mx-auto grid max-w-[1320px] items-center gap-8 px-5 pb-16 sm:px-8 lg:grid-cols-[1.03fr_.97fr] lg:px-12 lg:pb-24">
+        <div className="relative z-10 max-w-[660px]">
+          <div className="reveal flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#607083]"><span className="h-px w-8 bg-[#ef765b]" /> ENERGY, BUILT AROUND REAL WORK</div>
+          <h1 className="reveal reveal-delay-1 mt-7 text-balance text-[clamp(3.5rem,8vw,7.7rem)] font-medium leading-[.87] tracking-[-.06em] text-[#202b3f]">Power that<br /><span className="font-display italic text-[#3f5066]">keeps its</span><br /><span className="relative inline-block">promise<span className="absolute -right-4 bottom-1 h-3 w-3 bg-[#ef765b] sm:-right-6 sm:h-4 sm:w-4" /></span><span className="text-[#ef765b]">.</span></h1>
+          <p className="reveal reveal-delay-2 mt-8 max-w-[465px] text-[16px] leading-7 text-[#607083] sm:text-[18px]">Volterra makes lithium-ion systems for the machines and infrastructure that cannot afford a maybe.</p>
+          <div className="reveal reveal-delay-3 mt-9 flex flex-wrap items-center gap-5">
+            <button type="button" onClick={() => scrollToId('contact')} className="group flex items-center gap-3 bg-[#d9f545] px-5 py-3.5 text-xs font-bold tracking-[.1em] text-[#202b3f] transition-transform hover:-translate-y-1" data-testid="button-hero-contact">TALK TO OUR TEAM <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></button>
+            <button type="button" onClick={() => scrollToId('technology')} className="group flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid="button-hero-technology">SEE THE SYSTEM <ArrowDownRight size={16} className="transition-transform group-hover:translate-y-1 group-hover:translate-x-1" /></button>
+          </div>
+          <div className="mt-14 flex items-center gap-4 border-t border-[#202b3f]/20 pt-4 text-[10px] font-bold tracking-[.16em] text-[#607083]"><span className="h-2 w-2 rounded-full bg-[#2b866a]" /> ENGINEERED IN NORTH AMERICA <span className="mx-1 h-px w-7 bg-[#202b3f]/20" /> BUILT FOR THE LONG HAUL</div>
+        </div>
+        <div className="relative lg:pt-3"><BatteryMark /></div>
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 flex h-10 items-center overflow-hidden border-t border-[#202b3f]/15 bg-[#d9f545]"><div className="flex min-w-max animate-[pulse-line_9s_linear_infinite] items-center gap-10 whitespace-nowrap px-5 text-[10px] font-bold tracking-[.22em] text-[#202b3f]"><span>ENERGY WITHOUT EXCUSES</span><span>+ + +</span><span>THERMAL CONTROL / BMS / SERVICEABILITY</span><span>+ + +</span><span>ENERGY WITHOUT EXCUSES</span><span>+ + +</span><span>THERMAL CONTROL / BMS / SERVICEABILITY</span></div></div>
+    </section>
+  );
+}
+
+function Technology() {
+  const specs = [
+    { icon: Thermometer, number: '−30° to 55°', label: 'operating window', copy: 'Designed for the messy middle of real-world conditions.' },
+    { icon: ShieldCheck, number: '10 yr', label: 'warranty architecture', copy: 'Confidence measured in years, not launch-day slides.' },
+    { icon: Radio, number: '99.2%', label: 'fleet availability', copy: 'The number that matters when the route starts at 5:00 AM.' },
+  ];
+  return (
+    <section id="technology" className="relative overflow-hidden bg-[#202b3f] py-24 text-[#f3f0e6] sm:py-32" data-testid="section-technology">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-14 lg:grid-cols-[.72fr_1.28fr]">
+          <div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#d9f545]"><span className="h-px w-8 bg-[#ef765b]" /> THE VOLTERRA DIFFERENCE</div><h2 className="mt-7 max-w-[390px] text-balance text-5xl leading-[.94] tracking-[-.04em] sm:text-6xl">A battery is a <span className="font-display text-[#d9f545]">system.</span></h2><p className="mt-7 max-w-[350px] text-[15px] leading-7 text-[#aab4c2]">Cells are only the starting point. We bring chemistry, controls, and service into the same conversation so the answer works in the field.</p><button type="button" onClick={() => scrollToId('contact')} className="mt-9 flex items-center gap-2 border-b border-[#d9f545] pb-2 text-xs font-bold tracking-[.1em] text-[#d9f545]" data-testid="button-technology-contact">MEET THE ENGINEERS <ArrowRight size={15} /></button></div>
+          <div className="grid gap-0 border-t border-[#f3f0e6]/20 sm:grid-cols-3 sm:border-l sm:border-t-0">
+            {specs.map(({ icon: Icon, number, label, copy }, index) => <div key={label} className={`group border-b border-[#f3f0e6]/20 py-7 sm:border-b-0 sm:px-7 ${index !== 2 ? 'sm:border-r' : ''}`} data-testid={`card-spec-${index}`}><Icon size={23} strokeWidth={1.4} className="text-[#ef765b] transition-transform group-hover:-translate-y-1" /><div className="mt-12 text-4xl tracking-[-.04em] text-[#f3f0e6]">{number}</div><div className="mt-2 font-monoish text-[10px] font-bold text-[#d9f545]">{label}</div><p className="mt-4 text-sm leading-6 text-[#aab4c2]">{copy}</p></div>)}
+          </div>
+        </div>
+        <div className="mt-24 grid gap-10 border-t border-[#f3f0e6]/20 pt-6 lg:grid-cols-[1fr_2fr]"><div className="font-monoish text-[10px] font-bold text-[#aab4c2]">01 / FROM CELL TO SERVICE</div><div><p className="max-w-[800px] text-2xl leading-snug tracking-[-.02em] text-[#f3f0e6] sm:text-4xl">We design the handoff between hardware and human beings. That is where dependable electrification is won.</p><div className="mt-7 h-px w-full bg-[#f3f0e6]/15"><div className="pulse-line h-px w-1/3 bg-[#d9f545]" /></div></div></div>
+      </div>
+    </section>
+  );
+}
+
+function Applications() {
+  return (
+    <section id="applications" className="bg-[#e5e7df] py-24 sm:py-32" data-testid="section-applications">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#202b3f]/20 pb-8 sm:flex-row sm:items-end"><div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#607083]"><span className="h-px w-8 bg-[#ef765b]" /> WHERE IT GOES TO WORK</div><h2 className="mt-6 text-5xl leading-none tracking-[-.05em] text-[#202b3f] sm:text-7xl">Built for the<br /><span className="font-display italic text-[#4f6074]">long route.</span></h2></div><p className="max-w-[300px] text-sm leading-6 text-[#607083]">From the first mile to the last shift, our platform adapts to the way your operation actually moves.</p></div>
+        <div className="mt-12 divide-y divide-[#202b3f]/20 border-b border-[#202b3f]/20">
+          {applications.map(({ icon: Icon, label, text }, index) => <button type="button" onClick={() => scrollToId('contact')} key={label} className="group grid w-full items-center gap-5 py-7 text-left transition-colors hover:bg-[#d9f545]/30 sm:grid-cols-[80px_1fr_1fr_40px]" data-testid={`button-application-${index}`}><span className="font-monoish text-[10px] text-[#607083]">0{index + 1}</span><span className="flex items-center gap-4 text-xl font-semibold tracking-[-.03em] text-[#202b3f] sm:text-2xl"><span className="grid h-11 w-11 place-items-center border border-[#202b3f]/20"><Icon size={20} strokeWidth={1.4} /></span>{label}</span><span className="max-w-[340px] text-sm leading-6 text-[#607083] sm:justify-self-end">{text}</span><ArrowUpRight size={20} className="text-[#ef765b] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:justify-self-end" /></button>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Insights() {
+  const [active, setActive] = useState<string | null>(null);
+  return (
+    <section id="insights" className="bg-[#f3f0e6] py-24 sm:py-32" data-testid="section-insights">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <div className="flex items-end justify-between border-b border-[#202b3f]/20 pb-7"><div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#607083]"><span className="h-px w-8 bg-[#ef765b]" /> FIELD NOTES</div><h2 className="mt-5 text-5xl tracking-[-.05em] text-[#202b3f] sm:text-6xl">Read the room.</h2></div><span className="hidden font-monoish text-[10px] text-[#607083] sm:block">LATEST / 03</span></div>
+        <div className="mt-10 grid gap-0 lg:grid-cols-[1.1fr_.9fr]">
+          <article className="group border-b border-[#202b3f]/20 pb-9 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-12" data-testid="card-article-featured"><div className="relative flex h-[230px] items-end overflow-hidden bg-[#d9f545] p-6 sm:h-[310px]"><div className="absolute right-10 top-8 h-36 w-36 rounded-full border border-[#202b3f]/40 sm:h-52 sm:w-52"><div className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 border border-[#202b3f] sm:h-36 sm:w-36"><div className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ef765b]" /></div></div><CircuitBoard className="absolute left-7 top-7 text-[#202b3f]" size={27} strokeWidth={1.2} /><span className="relative font-monoish text-[10px] font-bold text-[#202b3f]">FIELD NOTES / 006</span></div><div className="mt-7"><div className="flex items-center gap-3 font-monoish text-[10px] font-bold text-[#ef765b]"><span>{articles[0].tag}</span><span className="text-[#607083]">—</span><span className="text-[#607083]">{articles[0].date}</span></div><h3 className="mt-4 max-w-[590px] text-3xl leading-[1.02] tracking-[-.04em] text-[#202b3f] sm:text-4xl">{articles[0].title}</h3><p className="mt-4 max-w-[530px] text-sm leading-6 text-[#607083]">{articles[0].excerpt}</p><button type="button" onClick={() => setActive(articles[0].id)} className="mt-7 flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid="button-read-thermal-window">READ ARTICLE <ArrowUpRight size={15} className="text-[#ef765b] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></button></div></article>
+          <div className="divide-y divide-[#202b3f]/20 lg:pl-12">{articles.slice(1).map((article) => <article key={article.id} className="group py-8 first:pt-0 last:pb-0 lg:first:pt-0" data-testid={`card-article-${article.id}`}><div className="flex items-center justify-between font-monoish text-[10px] font-bold text-[#607083]"><span className="text-[#ef765b]">{article.tag}</span><span>{article.date}</span></div><h3 className="mt-4 max-w-[500px] text-2xl leading-tight tracking-[-.035em] text-[#202b3f]">{article.title}</h3><p className="mt-3 max-w-[470px] text-sm leading-6 text-[#607083]">{article.excerpt}</p><button type="button" onClick={() => setActive(article.id)} className="mt-5 flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid={`button-read-${article.id}`}>READ {article.read.toUpperCase()} <ArrowRight size={14} className="text-[#ef765b] transition-transform group-hover:translate-x-1" /></button></article>)}</div>
+        </div>
+      </div>
+      {active && <div className="fixed inset-0 z-50 grid place-items-center bg-[#202b3f]/70 p-5" role="dialog" aria-modal="true" aria-label="Article preview" data-testid="dialog-article"><div className="relative max-h-[90vh] w-full max-w-[650px] overflow-auto bg-[#f3f0e6] p-7 sm:p-10"><button type="button" onClick={() => setActive(null)} className="absolute right-5 top-5 grid h-9 w-9 place-items-center border border-[#202b3f]/20" aria-label="Close article preview" data-testid="button-close-article"><X size={17} /></button>{(() => { const article = articles.find((item) => item.id === active) ?? articles[0]; return <><div className="font-monoish text-[10px] font-bold text-[#ef765b]">{article.tag} / {article.date}</div><h3 className="mt-6 max-w-[530px] text-4xl leading-none tracking-[-.04em] text-[#202b3f]">{article.title}</h3><p className="mt-7 text-base leading-7 text-[#607083]">{article.excerpt}</p><div className="mt-8 border-t border-[#202b3f]/20 pt-7 text-sm leading-7 text-[#465267]"><p>The work is less about a single breakthrough than a series of disciplined choices: understand the duty cycle, give the controls room to think, and make the service path obvious from day one.</p><p className="mt-4">That is how an energy system earns trust — one uneventful shift at a time.</p></div></>; })()}</div></div>}
+    </section>
+  );
+}
+
+function Contact() {
+  const [form, setForm] = useState<FormState>(initialForm);
+  const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
+  const [submitted, setSubmitted] = useState(false);
+  const update = (key: keyof FormState, value: string) => { setForm((current) => ({ ...current, [key]: value })); setErrors((current) => ({ ...current, [key]: '' })); };
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const next: Partial<Record<keyof FormState, string>> = {};
+    if (!form.name.trim()) next.name = 'Tell us who we should reach.';
+    if (!form.email.trim() || !/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid work email.';
+    if (!form.company.trim()) next.company = 'Add your company name.';
+    if (!form.interest) next.interest = 'Choose the closest fit.';
+    if (!form.message.trim()) next.message = 'A little context helps us prepare.';
+    setErrors(next);
+    if (Object.keys(next).length === 0) setSubmitted(true);
+  };
+  return (
+    <section id="contact" className="bg-[#d9f545] py-24 sm:py-32" data-testid="section-contact">
+      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+        <div className="grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-24">
+          <div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#465267]"><span className="h-px w-8 bg-[#ef765b]" /> LET'S MAKE THE SHIFT</div><h2 className="mt-6 max-w-[500px] text-6xl leading-[.88] tracking-[-.06em] text-[#202b3f] sm:text-8xl">Start with a <span className="font-display italic">better</span> question.</h2><p className="mt-7 max-w-[370px] text-[15px] leading-7 text-[#465267]">Tell us what you are building, replacing, or trying to keep moving. We will bring the right people to the first call.</p><div className="mt-12 border-t border-[#202b3f]/25 pt-5"><div className="font-monoish text-[10px] font-bold text-[#465267]">DIRECT LINE</div><a href="mailto:hello@volterra.energy" className="mt-2 inline-block text-lg font-semibold text-[#202b3f] hover:underline" data-testid="link-contact-email">hello@volterra.energy</a></div></div>
+          {submitted ? <div className="flex min-h-[480px] flex-col justify-center border border-[#202b3f]/25 bg-[#f3f0e6]/50 p-7 sm:p-12" data-testid="status-form-submitted"><div className="grid h-12 w-12 place-items-center bg-[#202b3f] text-[#d9f545]"><Check size={24} /></div><div className="mt-8 font-monoish text-[10px] font-bold tracking-[.16em] text-[#ef765b]">MESSAGE RECEIVED / 001</div><h3 className="mt-4 text-4xl leading-none tracking-[-.04em] text-[#202b3f]">Good. Now the<br /><span className="font-display italic">real conversation</span> can start.</h3><p className="mt-5 max-w-[400px] text-sm leading-6 text-[#465267]">Thanks, {form.name.split(' ')[0] || 'there'}. Our team will review the details and be in touch within two business days.</p><button type="button" onClick={() => { setSubmitted(false); setForm(initialForm); }} className="mt-9 flex w-fit items-center gap-2 border-b border-[#202b3f] pb-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid="button-send-another">SEND ANOTHER NOTE <ArrowRight size={15} /></button></div> : <form onSubmit={submit} noValidate className="border border-[#202b3f]/25 bg-[#f3f0e6]/50 p-6 sm:p-10" data-testid="form-contact"><div className="mb-8 flex items-center justify-between border-b border-[#202b3f]/20 pb-4"><span className="font-monoish text-[10px] font-bold tracking-[.14em] text-[#465267]">PROJECT INTAKE</span><span className="text-[10px] text-[#607083]">2 MINUTES</span></div><div className="grid gap-5 sm:grid-cols-2"><Field id="name" label="Your name" value={form.name} onChange={(value) => update('name', value)} error={errors.name} placeholder="Avery Chen" /><Field id="email" label="Work email" type="email" value={form.email} onChange={(value) => update('email', value)} error={errors.email} placeholder="avery@company.com" /><Field id="company" label="Company" value={form.company} onChange={(value) => update('company', value)} error={errors.company} placeholder="Northstar Mobility" /><div><label htmlFor="interest" className="mb-2 block text-xs font-bold text-[#202b3f]">What are you exploring?</label><select id="interest" value={form.interest} onChange={(event) => update('interest', event.target.value)} className={`h-11 w-full border bg-[#f3f0e6] px-3 text-sm text-[#202b3f] outline-none focus:border-[#202b3f] ${errors.interest ? 'border-[#ef765b]' : 'border-[#202b3f]/25'}`} data-testid="select-interest"><option value="">Select one</option><option value="fleet">Fleet electrification</option><option value="off-highway">Off-highway equipment</option><option value="stationary">Stationary power</option><option value="other">Something else</option></select>{errors.interest && <p className="mt-1 text-[11px] text-[#b94735]" data-testid="error-interest">{errors.interest}</p>}</div><div className="sm:col-span-2"><label htmlFor="message" className="mb-2 block text-xs font-bold text-[#202b3f]">A little context</label><textarea id="message" rows={4} value={form.message} onChange={(event) => update('message', event.target.value)} placeholder="We are looking to..." className={`w-full resize-none border bg-[#f3f0e6] px-3 py-3 text-sm text-[#202b3f] outline-none placeholder:text-[#89919a] focus:border-[#202b3f] ${errors.message ? 'border-[#ef765b]' : 'border-[#202b3f]/25'}`} data-testid="textarea-message" />{errors.message && <p className="mt-1 text-[11px] text-[#b94735]" data-testid="error-message">{errors.message}</p>}</div></div><button type="submit" className="mt-7 flex w-full items-center justify-between bg-[#202b3f] px-5 py-4 text-xs font-bold tracking-[.1em] text-[#f3f0e6] transition-transform hover:-translate-y-0.5" data-testid="button-submit-contact">SEND INQUIRY <ArrowUpRight size={17} className="text-[#d9f545]" /></button><p className="mt-4 text-center text-[10px] leading-5 text-[#607083]">No sales sequence. Just a thoughtful reply from a human.</p></form>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Field({ id, label, type = 'text', value, onChange, error, placeholder }: { id: keyof FormState; label: string; type?: string; value: string; onChange: (value: string) => void; error?: string; placeholder: string }) {
+  return <div><label htmlFor={id} className="mb-2 block text-xs font-bold text-[#202b3f]">{label}</label><input id={id} type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className={`h-11 w-full border bg-[#f3f0e6] px-3 text-sm text-[#202b3f] outline-none placeholder:text-[#89919a] focus:border-[#202b3f] ${error ? 'border-[#ef765b]' : 'border-[#202b3f]/25'}`} data-testid={`input-${id}`} aria-invalid={Boolean(error)} />{error && <p className="mt-1 text-[11px] text-[#b94735]" data-testid={`error-${id}`}>{error}</p>}</div>;
+}
+
+function Footer() {
+  return <footer id="company" className="bg-[#202b3f] py-12 text-[#f3f0e6]" data-testid="footer-main"><div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12"><div className="grid gap-12 border-b border-[#f3f0e6]/20 pb-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_.7fr_.7fr_.7fr]"><div><Logo inverse /><p className="mt-7 max-w-[250px] text-sm leading-6 text-[#aab4c2]">The dependable path from fossil-fueled systems to electrification.</p></div><div><div className="font-monoish text-[10px] font-bold text-[#d9f545]">EXPLORE</div><div className="mt-5 flex flex-col gap-3 text-sm text-[#aab4c2]"><button type="button" onClick={() => scrollToId('technology')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-technology">Technology</button><button type="button" onClick={() => scrollToId('applications')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-applications">Applications</button><button type="button" onClick={() => scrollToId('insights')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-insights">Insights</button></div></div><div><div className="font-monoish text-[10px] font-bold text-[#d9f545]">CONNECT</div><div className="mt-5 flex flex-col gap-3 text-sm text-[#aab4c2]"><a href="mailto:hello@volterra.energy" className="w-fit hover:text-[#f3f0e6]" data-testid="link-footer-email">Email the team</a><button type="button" onClick={() => scrollToId('contact')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-contact">Start a project</button></div></div><div><div className="font-monoish text-[10px] font-bold text-[#d9f545]">OFFICE</div><p className="mt-5 text-sm leading-6 text-[#aab4c2]">Detroit · Michigan<br />47.612° N / 122.332° W</p></div></div><div className="flex flex-col justify-between gap-4 pt-6 text-[10px] text-[#7f8b9b] sm:flex-row"><span>© 2024 Volterra Energy Systems</span><span>BUILT FOR THE NEXT SHIFT <span className="mx-2 text-[#ef765b]">/</span> BUILT TO LAST</span></div></div></footer>;
+}
+
+function Home() {
+  return <main className="grain min-h-[100dvh] overflow-x-hidden"><Header /><Hero /><Technology /><Applications /><Insights /><Contact /><Footer /></main>;
+}
+
+function Router() {
+  return <RoutedErrorBoundary><Switch><Route path="/" component={Home} /><Route component={NotFound} /></Switch></RoutedErrorBoundary>;
+}
+
+function RoutedErrorBoundary({ children }: { children: ReactNode }) {
+  const [location] = useLocation();
+  return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
+}
+
+function App() {
+  return <QueryClientProvider client={queryClient}><TooltipProvider><WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}><Router /></WouterRouter><Toaster /></TooltipProvider></QueryClientProvider>;
+}
+
+export default App;

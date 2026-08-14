@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Lithium Ion Battery Company"
+description = "A brand-awareness and lead-generation website for a lithium-ion battery company, with product positioning, industry applications, articles, and a contact form for prospective customers."
+version = "1.0.0"
+id = "artifacts/battery-company"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20369
+
+[services.development]
+run = "pnpm --filter @workspace/battery-company run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/battery-company", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/battery-company/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20369"
+BASE_PATH = "/"

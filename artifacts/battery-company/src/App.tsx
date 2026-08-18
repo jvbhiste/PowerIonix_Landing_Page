@@ -72,7 +72,7 @@ function BatteryMark() {
         <div className="absolute inset-x-6 bottom-8">
           <div className="mb-2 flex justify-between font-monoish text-[10px]"><span>CHEMISTRY OPTIONS</span><span>LI / CUSTOM</span></div>
           <div className="h-2 border border-[#202b3f] p-[2px]"><div className="h-full w-[88%] bg-[#202b3f]" /></div>
-          <div className="mt-5 font-display text-5xl leading-none sm:text-6xl">holds<br /><i>the line.</i></div>
+          <div className="mt-5 font-display text-5xl leading-none sm:text-6xl">power<br /><i>that stays ready.</i></div>
           <div className="mt-5 max-w-[205px] border-l-2 border-[#202b3f] pl-3 font-monoish text-[9px] font-bold leading-4 tracking-[.08em]">ENGINEERED FOR SAFETY.<br />BUILT FOR LONG SERVICE LIFE.</div>
         </div>
       </div>
@@ -128,7 +128,7 @@ function Hero() {
             <button type="button" onClick={() => scrollToId('contact')} className="group flex items-center gap-3 bg-[#d9f545] px-5 py-3.5 text-xs font-bold tracking-[.1em] text-[#202b3f] transition-transform hover:-translate-y-1" data-testid="button-hero-contact">TALK TO OUR TEAM <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></button>
             <button type="button" onClick={() => scrollToId('technology')} className="group flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid="button-hero-technology">SEE THE SYSTEM <ArrowDownRight size={16} className="transition-transform group-hover:translate-y-1 group-hover:translate-x-1" /></button>
           </div>
-          <div className="mt-14 flex items-center gap-4 border-t border-[#202b3f]/20 pt-4 text-[10px] font-bold tracking-[.16em] text-[#607083]"><span className="h-2 w-2 rounded-full bg-[#2b866a]" /> ENGINEERED IN NORTH AMERICA <span className="mx-1 h-px w-7 bg-[#202b3f]/20" /> BUILT FOR THE LONG HAUL</div>
+          <div className="mt-14 flex items-center gap-4 border-t border-[#202b3f]/20 pt-4 text-[10px] font-bold tracking-[.16em] text-[#607083]"><span className="h-2 w-2 rounded-full bg-[#2b866a]" /> ENGINEERED IN INDIA <span className="mx-1 h-px w-7 bg-[#202b3f]/20" /> BUILT FOR THE LONG HAUL</div>
         </div>
         <div className="relative lg:pt-3"><BatteryMark /></div>
       </div>

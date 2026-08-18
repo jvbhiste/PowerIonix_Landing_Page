@@ -55,32 +55,32 @@ function scrollToId(id: string) {
 function Logo({ inverse = false }: { inverse?: boolean }) {
   return (
     <button type="button" onClick={() => scrollToId('top')} className="group flex items-center gap-3 text-left" data-testid="button-logo">
-      {inverse ? <><span className="relative grid h-9 w-9 place-items-center border border-[#d9f545] bg-[#d9f545]"><span className="h-4 w-2 border-l-2 border-r-2 border-[#202b3f]" /><span className="absolute -right-1 top-2 h-1.5 w-1.5 bg-[#202b3f]" /></span><span className="text-[15px] font-bold tracking-[.18em] text-[#f3f0e6]">POWER IONIX<span className="text-[#d9f545]">/</span></span></> : <img src={powerIonixLogo} alt="Power Ionix Batteries & Energy Storage" className="h-10 w-auto max-w-[170px] object-contain" />}
+      {inverse ? <><span className="relative grid h-9 w-9 place-items-center border border-[#d9f545] bg-[#d9f545]"><span className="h-4 w-2 border-l-2 border-r-2 border-[#202b3f]" /><span className="absolute -right-1 top-2 h-1.5 w-1.5 bg-[#202b3f]" /></span><span className="text-[15px] font-bold tracking-[.18em] text-[#f3f0e6]">POWER IONIX<span className="text-[#d9f545]">/</span></span></> : <img src={powerIonixLogo} alt="Power Ionix Batteries & Energy Storage" className="h-12 w-auto max-w-[205px] object-contain sm:h-11 sm:max-w-[190px]" />}
     </button>
   );
 }
 
 function BatteryMark() {
   return (
-    <div className="relative mx-auto h-[370px] w-full max-w-[510px] sm:h-[470px]" aria-label="Abstract battery module diagram" data-testid="graphic-battery-module">
-      <div className="absolute left-1/2 top-1/2 h-[78%] w-[66%] -translate-x-1/2 -translate-y-1/2 rotate-[-7deg] border-2 border-[#202b3f] bg-[#d9f545] shadow-[18px_18px_0_#202b3f] sm:w-[59%]">
+    <div className="relative mx-auto h-[330px] w-full max-w-[510px] sm:h-[470px]" aria-label="Abstract battery module diagram" data-testid="graphic-battery-module">
+      <div className="absolute left-1/2 top-1/2 h-[76%] w-[72%] -translate-x-1/2 -translate-y-1/2 rotate-[-7deg] border-2 border-[#202b3f] bg-[#d9f545] shadow-[14px_14px_0_#202b3f] sm:h-[78%] sm:w-[59%] sm:shadow-[18px_18px_0_#202b3f]">
         <div className="absolute -right-[15px] top-[14%] h-[70%] w-3 border-y-2 border-r-2 border-[#202b3f] bg-[#ef765b]" />
-        <div className="absolute inset-x-6 top-8 flex items-start justify-between border-b border-[#202b3f]/30 pb-3">
-          <span className="font-monoish text-[10px] font-bold">PI / SYSTEM 04</span>
+        <div className="absolute inset-x-4 top-5 flex items-start justify-between border-b border-[#202b3f]/30 pb-2 sm:inset-x-6 sm:top-8 sm:pb-3">
+          <span className="font-monoish text-[8px] font-bold sm:text-[10px]">PI / SYSTEM 04</span>
           <span className="h-2 w-2 rounded-full bg-[#ef765b]" />
         </div>
-        <div className="absolute inset-x-6 bottom-8">
-          <div className="mb-2 flex justify-between font-monoish text-[10px]"><span>CHEMISTRY OPTIONS</span><span>LI / CUSTOM</span></div>
-          <div className="h-2 border border-[#202b3f] p-[2px]"><div className="h-full w-[88%] bg-[#202b3f]" /></div>
-          <div className="mt-5 font-display text-5xl leading-none sm:text-6xl">power<br /><i>that stays ready.</i></div>
-          <div className="mt-5 max-w-[205px] border-l-2 border-[#202b3f] pl-3 font-monoish text-[9px] font-bold leading-4 tracking-[.08em]">ENGINEERED FOR SAFETY.<br />BUILT FOR LONG SERVICE LIFE.</div>
+        <div className="absolute inset-x-4 bottom-5 sm:inset-x-6 sm:bottom-8">
+          <div className="mb-2 flex flex-wrap justify-between gap-x-2 font-monoish text-[8px] sm:text-[10px]"><span>CHEMISTRY OPTIONS</span><span>LI / CUSTOM</span></div>
+          <div className="h-1.5 border border-[#202b3f] p-px sm:h-2 sm:p-[2px]"><div className="h-full w-[88%] bg-[#202b3f]" /></div>
+          <div className="mt-4 font-display text-[3.4rem] leading-[.86] sm:mt-5 sm:text-6xl">power<br /><i>that stays ready.</i></div>
+          <div className="mt-4 max-w-[175px] border-l-2 border-[#202b3f] pl-2 font-monoish text-[8px] font-bold leading-4 tracking-[.08em] sm:mt-5 sm:max-w-[205px] sm:pl-3 sm:text-[9px]">ENGINEERED FOR SAFETY.<br />BUILT FOR LONG SERVICE LIFE.</div>
         </div>
       </div>
-      <div className="absolute left-[8%] top-[12%] h-20 w-20 border border-[#202b3f]/50 bg-[#f3f0e6]/80 backdrop-blur-sm sm:left-[3%] sm:top-[17%]">
-         <div className="p-3"><Zap size={18} strokeWidth={1.5} /><span className="mt-5 block font-monoish text-[9px]">CONFIG<br />CUSTOM</span></div>
+      <div className="absolute left-0 top-[16%] h-16 w-16 border border-[#202b3f]/50 bg-[#f3f0e6]/80 backdrop-blur-sm sm:left-[3%] sm:top-[17%] sm:h-20 sm:w-20">
+         <div className="p-2 sm:p-3"><Zap size={18} strokeWidth={1.5} /><span className="mt-3 block font-monoish text-[8px] sm:mt-5 sm:text-[9px]">CONFIG<br />CUSTOM</span></div>
       </div>
-      <div className="absolute bottom-[12%] right-[2%] border border-[#202b3f]/50 bg-[#f3f0e6]/80 px-3 py-2 backdrop-blur-sm sm:bottom-[14%]">
-         <span className="font-monoish text-[9px]">SERVICE / LIFECYCLE</span>
+      <div className="absolute bottom-[6%] right-0 border border-[#202b3f]/50 bg-[#f3f0e6]/80 px-2 py-1.5 backdrop-blur-sm sm:bottom-[14%] sm:right-[2%] sm:px-3 sm:py-2">
+         <span className="font-monoish text-[8px] sm:text-[9px]">SERVICE / LIFECYCLE</span>
          <span className="mt-1 flex items-center gap-2 text-xs font-bold"><span className="h-1.5 w-1.5 rounded-full bg-[#2b866a]" /> SUPPORTED</span>
       </div>
       <svg className="absolute inset-0 -z-0 h-full w-full" viewBox="0 0 500 470" fill="none" aria-hidden="true">

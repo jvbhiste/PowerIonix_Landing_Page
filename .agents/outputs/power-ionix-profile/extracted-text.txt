@@ -1,0 +1,115 @@
+
+--- PAGE 1 ---
+ 
+ 
+ 
+ 
+About Us 
+We at Power Ionix are a technology-focused energy storage solution provider specializing in 
+advanced Lithium-ion battery systems. Our expertise spans the design, assembly, and supply 
+of high-performance battery solutions based on Lithium Iron Phosphate (LiFePO₄) and other 
+Lithium-ion chemistries. We serve diverse sectors including UPS and critical power 
+infrastructure, data centers, automotive and electric mobility, telecommunications, marine 
+applications, industrial systems, and renewable energy storage. 
+ 
+Our solutions are engineered with a strong emphasis on safety, reliability, long service life, 
+and adaptability to demanding operating conditions. By integrating advanced Battery 
+Management Systems (BMS), robust mechanical design, and optimized thermal 
+management, we deliver battery systems suitable for government, institutional, and global 
+customers. 
+ 
+Vision & Mission 
+Vision: 
+To be a trusted global provider of safe, reliable, and sustainable lithium-based energy 
+storage solutions. 
+Mission: 
+To engineer and supply high-quality lithium-ion battery systems that enable efficient energy 
+utilization, support critical infrastructure, and accelerate the transition toward clean and 
+intelligent energy solutions. 
+ 
+Battery Technologies & Chemistries 
+LiFePO₄ (Lithium Iron Phosphate): High thermal stability, long cycle life, enhanced safety, 
+and environmentally responsible chemistry. Ideal for UPS, data centers, telecom, marine, 
+renewable energy, and stationary storage applications. 
+NMC / NCA Lithium-Ion: High energy density and compact form factor, suitable for 
+automotive and electric mobility applications where weight and space optimization are 
+critical. 
+Custom Chemistry Selection: Battery chemistry and configuration are selected based on 
+application-specific requirements such as energy density, power output, operating 
+temperature, service life, and regulatory compliance. 
+ 
+
+--- PAGE 2 ---
+ 
+ 
+ 
+ 
+ 
+Sector-wise Product Portfolio 
+UPS & Data Centers: 
+- 24V / 48V / High-voltage LiFePO₄ battery systems 
+- Rack-mounted and cabinetized solutions 
+- Long backup duration, fast recharge, and low maintenance 
+- Compatible with leading UPS and power conditioning systems 
+ 
+Telecommunications: 
+- 48V LiFePO₄ telecom battery systems 
+- Indoor and outdoor-rated enclosures 
+- High-temperature tolerance and remote monitoring capability 
+- Designed for reliable network uptime 
+ 
+Automotive & Electric Mobility: 
+- Traction and auxiliary lithium battery packs 
+- Custom voltage and capacity configurations 
+- High energy density with advanced safety architecture 
+- Suitable for EVs, e-rickshaws, AGVs, and specialty vehicles 
+ 
+Marine & Industrial Applications: 
+- Marine-grade LiFePO₄ battery systems with corrosion-resistant enclosures 
+- Batteries for industrial backup, automation, and hybrid energy systems 
+- Designed for high reliability in demanding environments 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PAGE 3 ---
+ 
+ 
+ 
+ 
+ 
+Certifications & Compliance 
+The battery systems and manufacturing processes are aligned with applicable national and 
+international standards. Certifications and compliance coverage include: 
+ 
+- ISO 9001: Quality Management System 
+- ISO 14001: Environmental Management System 
+- ISO 45001: Occupational Health & Safety Management System 
+- UN 38.3: Transportation safety for lithium batteries 
+- MSDS: Material Safety Data Sheet compliance 
+- CE Marking: European conformity 
+- IEC Standards: Applicable IEC safety and performance standards 
+ 
+Our Commitment 
+We are committed to engineering excellence, stringent quality control, regulatory 
+compliance, and customer satisfaction. Each battery system undergoes comprehensive 
+testing including electrical validation, thermal performance evaluation, and safety 
+verification prior to dispatch. Customization and long-term lifecycle support are integral to 
+our approach, ensuring dependable performance across all applications. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Thanks & Warm Regards, 
+Team POWER IONIX. 
+Contact: +91-8806948692 
+sales@powerionix.com 

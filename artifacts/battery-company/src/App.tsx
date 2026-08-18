@@ -6,40 +6,42 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import powerIonixLogo from '@assets/power-ionix/power-ionix-logo.png';
 
 const queryClient = new QueryClient();
 
 const articles = [
   {
     id: 'thermal-window',
-    tag: 'Engineering note',
-    date: '06.12.24',
-    title: 'Why thermal headroom is the new range metric',
-    excerpt: 'A practical look at the difference between a battery that can perform and one that can perform predictably.',
-    read: '8 min read',
-  },
-  {
-    id: 'fleet-uptime',
-    tag: 'Field report',
-    date: '05.28.24',
-    title: 'The hidden cost of an average day in fleet electrification',
-    excerpt: 'What 14 months of duty-cycle data taught our team about designing around the work, not the brochure.',
+    tag: 'Chemistry brief',
+    date: 'POWER IONIX',
+    title: 'Why LiFePO₄ is built for critical power',
+    excerpt: 'Thermal stability, long cycle life, and enhanced safety for UPS, telecom, marine, renewable, and stationary storage systems.',
     read: '6 min read',
   },
   {
-    id: 'second-life',
-    tag: 'Perspective',
-    date: '04.04.24',
-    title: 'Designing a second life before the first one begins',
-    excerpt: 'Circularity is not a take-back program. It is a systems decision made at the cell, module, and software layer.',
+    id: 'fleet-uptime',
+    tag: 'Application note',
+    date: 'POWER IONIX',
+    title: 'Choosing the right chemistry for electric mobility',
+    excerpt: 'When high energy density and compact form factor matter, NMC and NCA lithium-ion packs can change the system design.',
     read: '5 min read',
+  },
+  {
+    id: 'second-life',
+    tag: 'Field guide',
+    date: 'POWER IONIX',
+    title: 'Custom battery design starts with the duty cycle',
+    excerpt: 'Energy density, power output, operating temperature, service life, and compliance all shape the right configuration.',
+    read: '7 min read',
   },
 ];
 
 const applications = [
-  { icon: Truck, label: 'Commercial fleet', text: 'Keep every route inside the plan — and every plan inside the vehicle.' },
-  { icon: Factory, label: 'Off-highway', text: 'Power the hard shifts, steep grades, and long days that define the job.' },
-  { icon: Building2, label: 'Stationary power', text: 'Make critical infrastructure resilient without making it complicated.' },
+  { icon: Building2, label: 'UPS & data centers', text: '24V, 48V, and high-voltage LiFePO₄ systems for backup power, fast recharge, and low maintenance.' },
+  { icon: Radio, label: 'Telecommunications', text: '48V indoor and outdoor systems with high-temperature tolerance and remote monitoring capability.' },
+  { icon: Truck, label: 'Automotive & mobility', text: 'Traction and auxiliary packs for EVs, e-rickshaws, AGVs, and specialty vehicles.' },
+  { icon: Factory, label: 'Marine & industrial', text: 'Corrosion-resistant marine systems plus reliable backup, automation, and hybrid energy solutions.' },
 ];
 
 type FormState = { name: string; email: string; company: string; interest: string; message: string };
@@ -53,11 +55,7 @@ function scrollToId(id: string) {
 function Logo({ inverse = false }: { inverse?: boolean }) {
   return (
     <button type="button" onClick={() => scrollToId('top')} className="group flex items-center gap-3 text-left" data-testid="button-logo">
-      <span className={`relative grid h-9 w-9 place-items-center border ${inverse ? 'border-[#d9f545] bg-[#d9f545]' : 'border-[#202b3f] bg-[#202b3f]'}`}>
-        <span className={`h-4 w-2 border-l-2 border-r-2 ${inverse ? 'border-[#202b3f]' : 'border-[#d9f545]'}`} />
-        <span className={`absolute -right-1 top-2 h-1.5 w-1.5 ${inverse ? 'bg-[#202b3f]' : 'bg-[#d9f545]'}`} />
-      </span>
-      <span className={`text-[15px] font-bold tracking-[.18em] ${inverse ? 'text-[#f3f0e6]' : 'text-[#202b3f]'}`}>POWER IONIX<span className="text-[#d9f545]">/</span></span>
+      {inverse ? <><span className="relative grid h-9 w-9 place-items-center border border-[#d9f545] bg-[#d9f545]"><span className="h-4 w-2 border-l-2 border-r-2 border-[#202b3f]" /><span className="absolute -right-1 top-2 h-1.5 w-1.5 bg-[#202b3f]" /></span><span className="text-[15px] font-bold tracking-[.18em] text-[#f3f0e6]">POWER IONIX<span className="text-[#d9f545]">/</span></span></> : <img src={powerIonixLogo} alt="Power Ionix Batteries & Energy Storage" className="h-10 w-auto max-w-[170px] object-contain" />}
     </button>
   );
 }
@@ -68,21 +66,21 @@ function BatteryMark() {
       <div className="absolute left-1/2 top-1/2 h-[78%] w-[66%] -translate-x-1/2 -translate-y-1/2 rotate-[-7deg] border-2 border-[#202b3f] bg-[#d9f545] shadow-[18px_18px_0_#202b3f] sm:w-[59%]">
         <div className="absolute -right-[15px] top-[14%] h-[70%] w-3 border-y-2 border-r-2 border-[#202b3f] bg-[#ef765b]" />
         <div className="absolute inset-x-6 top-8 flex items-start justify-between border-b border-[#202b3f]/30 pb-3">
-          <span className="font-monoish text-[10px] font-bold">PI / CELL 04</span>
+          <span className="font-monoish text-[10px] font-bold">PI / SYSTEM 04</span>
           <span className="h-2 w-2 rounded-full bg-[#ef765b]" />
         </div>
         <div className="absolute inset-x-6 bottom-8">
-          <div className="mb-2 flex justify-between font-monoish text-[10px]"><span>ENERGY DENSITY</span><span>241 WH/KG</span></div>
-          <div className="h-2 border border-[#202b3f] p-[2px]"><div className="h-full w-[77%] bg-[#202b3f]" /></div>
+          <div className="mb-2 flex justify-between font-monoish text-[10px]"><span>CHEMISTRY OPTIONS</span><span>LI / CUSTOM</span></div>
+          <div className="h-2 border border-[#202b3f] p-[2px]"><div className="h-full w-[88%] bg-[#202b3f]" /></div>
           <div className="mt-5 font-display text-5xl leading-none sm:text-6xl">holds<br /><i>the line.</i></div>
         </div>
       </div>
       <div className="absolute left-[8%] top-[12%] h-20 w-20 border border-[#202b3f]/50 bg-[#f3f0e6]/80 backdrop-blur-sm sm:left-[3%] sm:top-[17%]">
-        <div className="p-3"><Zap size={18} strokeWidth={1.5} /><span className="mt-5 block font-monoish text-[9px]">DC LINK<br />800 V</span></div>
+         <div className="p-3"><Zap size={18} strokeWidth={1.5} /><span className="mt-5 block font-monoish text-[9px]">CONFIG<br />CUSTOM</span></div>
       </div>
       <div className="absolute bottom-[12%] right-[2%] border border-[#202b3f]/50 bg-[#f3f0e6]/80 px-3 py-2 backdrop-blur-sm sm:bottom-[14%]">
-        <span className="font-monoish text-[9px]">STATUS / NOMINAL</span>
-        <span className="mt-1 flex items-center gap-2 text-xs font-bold"><span className="h-1.5 w-1.5 rounded-full bg-[#2b866a]" /> ONLINE</span>
+         <span className="font-monoish text-[9px]">SERVICE / LIFECYCLE</span>
+         <span className="mt-1 flex items-center gap-2 text-xs font-bold"><span className="h-1.5 w-1.5 rounded-full bg-[#2b866a]" /> SUPPORTED</span>
       </div>
       <svg className="absolute inset-0 -z-0 h-full w-full" viewBox="0 0 500 470" fill="none" aria-hidden="true">
         <path d="M12 120H108M391 340h95M74 427h142M358 83h100" stroke="#202b3f" strokeWidth="1" strokeDasharray="4 5" opacity=".38" />
@@ -122,9 +120,9 @@ function Hero() {
     <section id="top" className="grid-paper relative min-h-[720px] overflow-hidden border-b border-[#202b3f]/20 pt-28 lg:min-h-[800px] lg:pt-32" data-testid="section-hero">
       <div className="mx-auto grid max-w-[1320px] items-center gap-8 px-5 pb-16 sm:px-8 lg:grid-cols-[1.03fr_.97fr] lg:px-12 lg:pb-24">
         <div className="relative z-10 max-w-[660px]">
-          <div className="reveal flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#607083]"><span className="h-px w-8 bg-[#ef765b]" /> ENERGY, BUILT AROUND REAL WORK</div>
+           <div className="reveal flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#607083]"><span className="h-px w-8 bg-[#ef765b]" /> ADVANCED ENERGY STORAGE</div>
           <h1 className="reveal reveal-delay-1 mt-7 text-balance text-[clamp(3.5rem,8vw,7.7rem)] font-medium leading-[.87] tracking-[-.06em] text-[#202b3f]">Power that<br /><span className="font-display italic text-[#3f5066]">keeps its</span><br /><span className="relative inline-block">promise<span className="absolute -right-4 bottom-1 h-3 w-3 bg-[#ef765b] sm:-right-6 sm:h-4 sm:w-4" /></span><span className="text-[#ef765b]">.</span></h1>
-          <p className="reveal reveal-delay-2 mt-8 max-w-[465px] text-[16px] leading-7 text-[#607083] sm:text-[18px]">Power Ionix makes lithium-ion systems for the machines and infrastructure that cannot afford a maybe.</p>
+           <p className="reveal reveal-delay-2 mt-8 max-w-[500px] text-[16px] leading-7 text-[#607083] sm:text-[18px]">Power Ionix designs, assembles, and supplies high-performance lithium-ion battery systems for critical power, mobility, communications, industry, and clean energy.</p>
           <div className="reveal reveal-delay-3 mt-9 flex flex-wrap items-center gap-5">
             <button type="button" onClick={() => scrollToId('contact')} className="group flex items-center gap-3 bg-[#d9f545] px-5 py-3.5 text-xs font-bold tracking-[.1em] text-[#202b3f] transition-transform hover:-translate-y-1" data-testid="button-hero-contact">TALK TO OUR TEAM <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></button>
             <button type="button" onClick={() => scrollToId('technology')} className="group flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid="button-hero-technology">SEE THE SYSTEM <ArrowDownRight size={16} className="transition-transform group-hover:translate-y-1 group-hover:translate-x-1" /></button>
@@ -140,9 +138,9 @@ function Hero() {
 
 function Technology() {
   const specs = [
-    { icon: Thermometer, number: '−30° to 55°', label: 'operating window', copy: 'Designed for the messy middle of real-world conditions.' },
-    { icon: ShieldCheck, number: '10 yr', label: 'warranty architecture', copy: 'Confidence measured in years, not launch-day slides.' },
-    { icon: Radio, number: '99.2%', label: 'fleet availability', copy: 'The number that matters when the route starts at 5:00 AM.' },
+     { icon: Thermometer, number: 'LiFePO₄', label: 'safety-first chemistry', copy: 'Thermal stability, long cycle life, enhanced safety, and responsible performance.' },
+     { icon: ShieldCheck, number: 'BMS', label: 'system intelligence', copy: 'Advanced battery management, robust mechanical design, and optimized thermal control.' },
+     { icon: Radio, number: 'NMC / NCA', label: 'high-energy option', copy: 'Compact, high-density packs for automotive and electric mobility applications.' },
   ];
   return (
     <section id="technology" className="relative overflow-hidden bg-[#202b3f] py-24 text-[#f3f0e6] sm:py-32" data-testid="section-technology">
@@ -153,7 +151,7 @@ function Technology() {
             {specs.map(({ icon: Icon, number, label, copy }, index) => <div key={label} className={`group border-b border-[#f3f0e6]/20 py-7 sm:border-b-0 sm:px-7 ${index !== 2 ? 'sm:border-r' : ''}`} data-testid={`card-spec-${index}`}><Icon size={23} strokeWidth={1.4} className="text-[#ef765b] transition-transform group-hover:-translate-y-1" /><div className="mt-12 text-4xl tracking-[-.04em] text-[#f3f0e6]">{number}</div><div className="mt-2 font-monoish text-[10px] font-bold text-[#d9f545]">{label}</div><p className="mt-4 text-sm leading-6 text-[#aab4c2]">{copy}</p></div>)}
           </div>
         </div>
-        <div className="mt-24 grid gap-10 border-t border-[#f3f0e6]/20 pt-6 lg:grid-cols-[1fr_2fr]"><div className="font-monoish text-[10px] font-bold text-[#aab4c2]">01 / FROM CELL TO SERVICE</div><div><p className="max-w-[800px] text-2xl leading-snug tracking-[-.02em] text-[#f3f0e6] sm:text-4xl">We design the handoff between hardware and human beings. That is where dependable electrification is won.</p><div className="mt-7 h-px w-full bg-[#f3f0e6]/15"><div className="pulse-line h-px w-1/3 bg-[#d9f545]" /></div></div></div>
+           <div className="mt-24 grid gap-10 border-t border-[#f3f0e6]/20 pt-6 lg:grid-cols-[1fr_2fr]"><div className="font-monoish text-[10px] font-bold text-[#aab4c2]">01 / FROM CELL TO SERVICE</div><div><p className="max-w-[800px] text-2xl leading-snug tracking-[-.02em] text-[#f3f0e6] sm:text-4xl">We integrate chemistry, controls, mechanics, and thermal management into dependable systems for demanding operating conditions.</p><div className="mt-7 h-px w-full bg-[#f3f0e6]/15"><div className="pulse-line h-px w-1/3 bg-[#d9f545]" /></div></div></div>
       </div>
     </section>
   );
@@ -163,7 +161,7 @@ function Applications() {
   return (
     <section id="applications" className="bg-[#e5e7df] py-24 sm:py-32" data-testid="section-applications">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#202b3f]/20 pb-8 sm:flex-row sm:items-end"><div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#607083]"><span className="h-px w-8 bg-[#ef765b]" /> WHERE IT GOES TO WORK</div><h2 className="mt-6 text-5xl leading-none tracking-[-.05em] text-[#202b3f] sm:text-7xl">Built for the<br /><span className="font-display italic text-[#4f6074]">long route.</span></h2></div><p className="max-w-[300px] text-sm leading-6 text-[#607083]">From the first mile to the last shift, our platform adapts to the way your operation actually moves.</p></div>
+         <div className="flex flex-col justify-between gap-6 border-b border-[#202b3f]/20 pb-8 sm:flex-row sm:items-end"><div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#607083]"><span className="h-px w-8 bg-[#ef765b]" /> WHERE IT GOES TO WORK</div><h2 className="mt-6 text-5xl leading-none tracking-[-.05em] text-[#202b3f] sm:text-7xl">Built for<br /><span className="font-display italic text-[#4f6074]">critical work.</span></h2></div><p className="max-w-[300px] text-sm leading-6 text-[#607083]">From backup power to electric mobility, our systems are tailored to demanding applications and real operating conditions.</p></div>
         <div className="mt-12 divide-y divide-[#202b3f]/20 border-b border-[#202b3f]/20">
           {applications.map(({ icon: Icon, label, text }, index) => <button type="button" onClick={() => scrollToId('contact')} key={label} className="group grid w-full items-center gap-5 py-7 text-left transition-colors hover:bg-[#d9f545]/30 sm:grid-cols-[80px_1fr_1fr_40px]" data-testid={`button-application-${index}`}><span className="font-monoish text-[10px] text-[#607083]">0{index + 1}</span><span className="flex items-center gap-4 text-xl font-semibold tracking-[-.03em] text-[#202b3f] sm:text-2xl"><span className="grid h-11 w-11 place-items-center border border-[#202b3f]/20"><Icon size={20} strokeWidth={1.4} /></span>{label}</span><span className="max-w-[340px] text-sm leading-6 text-[#607083] sm:justify-self-end">{text}</span><ArrowUpRight size={20} className="text-[#ef765b] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 sm:justify-self-end" /></button>)}
         </div>
@@ -208,8 +206,8 @@ function Contact() {
     <section id="contact" className="bg-[#d9f545] py-24 sm:py-32" data-testid="section-contact">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
         <div className="grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-24">
-          <div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#465267]"><span className="h-px w-8 bg-[#ef765b]" /> LET'S MAKE THE SHIFT</div><h2 className="mt-6 max-w-[500px] text-6xl leading-[.88] tracking-[-.06em] text-[#202b3f] sm:text-8xl">Start with a <span className="font-display italic">better</span> question.</h2><p className="mt-7 max-w-[370px] text-[15px] leading-7 text-[#465267]">Tell us what you are building, replacing, or trying to keep moving. We will bring the right people to the first call.</p><div className="mt-12 border-t border-[#202b3f]/25 pt-5"><div className="font-monoish text-[10px] font-bold text-[#465267]">DIRECT LINE</div><a href="mailto:hello@powerionix.com" className="mt-2 inline-block text-lg font-semibold text-[#202b3f] hover:underline" data-testid="link-contact-email">hello@powerionix.com</a></div></div>
-          {submitted ? <div className="flex min-h-[480px] flex-col justify-center border border-[#202b3f]/25 bg-[#f3f0e6]/50 p-7 sm:p-12" data-testid="status-form-submitted"><div className="grid h-12 w-12 place-items-center bg-[#202b3f] text-[#d9f545]"><Check size={24} /></div><div className="mt-8 font-monoish text-[10px] font-bold tracking-[.16em] text-[#ef765b]">MESSAGE RECEIVED / 001</div><h3 className="mt-4 text-4xl leading-none tracking-[-.04em] text-[#202b3f]">Good. Now the<br /><span className="font-display italic">real conversation</span> can start.</h3><p className="mt-5 max-w-[400px] text-sm leading-6 text-[#465267]">Thanks, {form.name.split(' ')[0] || 'there'}. Our team will review the details and be in touch within two business days.</p><button type="button" onClick={() => { setSubmitted(false); setForm(initialForm); }} className="mt-9 flex w-fit items-center gap-2 border-b border-[#202b3f] pb-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid="button-send-another">SEND ANOTHER NOTE <ArrowRight size={15} /></button></div> : <form onSubmit={submit} noValidate className="border border-[#202b3f]/25 bg-[#f3f0e6]/50 p-6 sm:p-10" data-testid="form-contact"><div className="mb-8 flex items-center justify-between border-b border-[#202b3f]/20 pb-4"><span className="font-monoish text-[10px] font-bold tracking-[.14em] text-[#465267]">PROJECT INTAKE</span><span className="text-[10px] text-[#607083]">2 MINUTES</span></div><div className="grid gap-5 sm:grid-cols-2"><Field id="name" label="Your name" value={form.name} onChange={(value) => update('name', value)} error={errors.name} placeholder="Avery Chen" /><Field id="email" label="Work email" type="email" value={form.email} onChange={(value) => update('email', value)} error={errors.email} placeholder="avery@company.com" /><Field id="company" label="Company" value={form.company} onChange={(value) => update('company', value)} error={errors.company} placeholder="Northstar Mobility" /><div><label htmlFor="interest" className="mb-2 block text-xs font-bold text-[#202b3f]">What are you exploring?</label><select id="interest" value={form.interest} onChange={(event) => update('interest', event.target.value)} className={`h-11 w-full border bg-[#f3f0e6] px-3 text-sm text-[#202b3f] outline-none focus:border-[#202b3f] ${errors.interest ? 'border-[#ef765b]' : 'border-[#202b3f]/25'}`} data-testid="select-interest"><option value="">Select one</option><option value="fleet">Fleet electrification</option><option value="off-highway">Off-highway equipment</option><option value="stationary">Stationary power</option><option value="other">Something else</option></select>{errors.interest && <p className="mt-1 text-[11px] text-[#b94735]" data-testid="error-interest">{errors.interest}</p>}</div><div className="sm:col-span-2"><label htmlFor="message" className="mb-2 block text-xs font-bold text-[#202b3f]">A little context</label><textarea id="message" rows={4} value={form.message} onChange={(event) => update('message', event.target.value)} placeholder="We are looking to..." className={`w-full resize-none border bg-[#f3f0e6] px-3 py-3 text-sm text-[#202b3f] outline-none placeholder:text-[#89919a] focus:border-[#202b3f] ${errors.message ? 'border-[#ef765b]' : 'border-[#202b3f]/25'}`} data-testid="textarea-message" />{errors.message && <p className="mt-1 text-[11px] text-[#b94735]" data-testid="error-message">{errors.message}</p>}</div></div><button type="submit" className="mt-7 flex w-full items-center justify-between bg-[#202b3f] px-5 py-4 text-xs font-bold tracking-[.1em] text-[#f3f0e6] transition-transform hover:-translate-y-0.5" data-testid="button-submit-contact">SEND INQUIRY <ArrowUpRight size={17} className="text-[#d9f545]" /></button><p className="mt-4 text-center text-[10px] leading-5 text-[#607083]">No sales sequence. Just a thoughtful reply from a human.</p></form>}
+           <div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#465267]"><span className="h-px w-8 bg-[#ef765b]" /> LET'S MAKE THE SHIFT</div><h2 className="mt-6 max-w-[500px] text-6xl leading-[.88] tracking-[-.06em] text-[#202b3f] sm:text-8xl">Start with a <span className="font-display italic">better</span> question.</h2><p className="mt-7 max-w-[390px] text-[15px] leading-7 text-[#465267]">Tell us what you are building, replacing, or trying to keep moving. We will bring the right people to the first call.</p><div className="mt-12 border-t border-[#202b3f]/25 pt-5"><div className="font-monoish text-[10px] font-bold text-[#465267]">DIRECT LINE</div><a href="mailto:sales@powerionix.com" className="mt-2 inline-block text-lg font-semibold text-[#202b3f] hover:underline" data-testid="link-contact-email">sales@powerionix.com</a><a href="tel:+918806948692" className="mt-2 block text-sm font-semibold text-[#202b3f] hover:underline" data-testid="link-contact-phone">+91 88069 48692</a></div></div>
+           {submitted ? <div className="flex min-h-[480px] flex-col justify-center border border-[#202b3f]/25 bg-[#f3f0e6]/50 p-7 sm:p-12" data-testid="status-form-submitted"><div className="grid h-12 w-12 place-items-center bg-[#202b3f] text-[#d9f545]"><Check size={24} /></div><div className="mt-8 font-monoish text-[10px] font-bold tracking-[.16em] text-[#ef765b]">MESSAGE RECEIVED / 001</div><h3 className="mt-4 text-4xl leading-none tracking-[-.04em] text-[#202b3f]">Good. Now the<br /><span className="font-display italic">real conversation</span> can start.</h3><p className="mt-5 max-w-[400px] text-sm leading-6 text-[#465267]">Thanks, {form.name.split(' ')[0] || 'there'}. Our team will review the details and be in touch within two business days.</p><button type="button" onClick={() => { setSubmitted(false); setForm(initialForm); }} className="mt-9 flex w-fit items-center gap-2 border-b border-[#202b3f] pb-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid="button-send-another">SEND ANOTHER NOTE <ArrowRight size={15} /></button></div> : <form onSubmit={submit} noValidate className="border border-[#202b3f]/25 bg-[#f3f0e6]/50 p-6 sm:p-10" data-testid="form-contact"><div className="mb-8 flex items-center justify-between border-b border-[#202b3f]/20 pb-4"><span className="font-monoish text-[10px] font-bold tracking-[.14em] text-[#465267]">PROJECT INTAKE</span><span className="text-[10px] text-[#607083]">2 MINUTES</span></div><div className="grid gap-5 sm:grid-cols-2"><Field id="name" label="Your name" value={form.name} onChange={(value) => update('name', value)} error={errors.name} placeholder="Avery Chen" /><Field id="email" label="Work email" type="email" value={form.email} onChange={(value) => update('email', value)} error={errors.email} placeholder="avery@company.com" /><Field id="company" label="Company" value={form.company} onChange={(value) => update('company', value)} error={errors.company} placeholder="Northstar Mobility" /><div><label htmlFor="interest" className="mb-2 block text-xs font-bold text-[#202b3f]">What are you exploring?</label><select id="interest" value={form.interest} onChange={(event) => update('interest', event.target.value)} className={`h-11 w-full border bg-[#f3f0e6] px-3 text-sm text-[#202b3f] outline-none focus:border-[#202b3f] ${errors.interest ? 'border-[#ef765b]' : 'border-[#202b3f]/25'}`} data-testid="select-interest"><option value="">Select one</option><option value="ups">UPS & data centers</option><option value="telecom">Telecommunications</option><option value="mobility">Automotive & electric mobility</option><option value="marine-industrial">Marine & industrial applications</option><option value="renewable">Renewable energy storage</option><option value="other">Something else</option></select>{errors.interest && <p className="mt-1 text-[11px] text-[#b94735]" data-testid="error-interest">{errors.interest}</p>}</div><div className="sm:col-span-2"><label htmlFor="message" className="mb-2 block text-xs font-bold text-[#202b3f]">A little context</label><textarea id="message" rows={4} value={form.message} onChange={(event) => update('message', event.target.value)} placeholder="We are looking to..." className={`w-full resize-none border bg-[#f3f0e6] px-3 py-3 text-sm text-[#202b3f] outline-none placeholder:text-[#89919a] focus:border-[#202b3f] ${errors.message ? 'border-[#ef765b]' : 'border-[#202b3f]/25'}`} data-testid="textarea-message" />{errors.message && <p className="mt-1 text-[11px] text-[#b94735]" data-testid="error-message">{errors.message}</p>}</div></div><button type="submit" className="mt-7 flex w-full items-center justify-between bg-[#202b3f] px-5 py-4 text-xs font-bold tracking-[.1em] text-[#f3f0e6] transition-transform hover:-translate-y-0.5" data-testid="button-submit-contact">SEND INQUIRY <ArrowUpRight size={17} className="text-[#d9f545]" /></button><p className="mt-4 text-center text-[10px] leading-5 text-[#607083]">No sales sequence. Just a thoughtful reply from a human.</p></form>}
         </div>
       </div>
     </section>
@@ -221,7 +219,7 @@ function Field({ id, label, type = 'text', value, onChange, error, placeholder }
 }
 
 function Footer() {
-  return <footer id="company" className="bg-[#202b3f] py-12 text-[#f3f0e6]" data-testid="footer-main"><div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12"><div className="grid gap-12 border-b border-[#f3f0e6]/20 pb-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_.7fr_.7fr_.7fr]"><div><Logo inverse /><p className="mt-7 max-w-[250px] text-sm leading-6 text-[#aab4c2]">The dependable path from fossil-fueled systems to electrification.</p></div><div><div className="font-monoish text-[10px] font-bold text-[#d9f545]">EXPLORE</div><div className="mt-5 flex flex-col gap-3 text-sm text-[#aab4c2]"><button type="button" onClick={() => scrollToId('technology')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-technology">Technology</button><button type="button" onClick={() => scrollToId('applications')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-applications">Applications</button><button type="button" onClick={() => scrollToId('insights')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-insights">Insights</button></div></div><div><div className="font-monoish text-[10px] font-bold text-[#d9f545]">CONNECT</div><div className="mt-5 flex flex-col gap-3 text-sm text-[#aab4c2]"><a href="mailto:hello@powerionix.com" className="w-fit hover:text-[#f3f0e6]" data-testid="link-footer-email">Email the team</a><button type="button" onClick={() => scrollToId('contact')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-contact">Start a project</button></div></div><div><div className="font-monoish text-[10px] font-bold text-[#d9f545]">OFFICE</div><p className="mt-5 text-sm leading-6 text-[#aab4c2]">Detroit · Michigan<br />47.612° N / 122.332° W</p></div></div><div className="flex flex-col justify-between gap-4 pt-6 text-[10px] text-[#7f8b9b] sm:flex-row"><span>© 2024 Power Ionix</span><span>BUILT FOR THE NEXT SHIFT <span className="mx-2 text-[#ef765b]">/</span> BUILT TO LAST</span></div></div></footer>;
+  return <footer id="company" className="bg-[#202b3f] py-12 text-[#f3f0e6]" data-testid="footer-main"><div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12"><div className="grid gap-12 border-b border-[#f3f0e6]/20 pb-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_.7fr_.7fr_.7fr]"><div><Logo inverse /><p className="mt-7 max-w-[250px] text-sm leading-6 text-[#aab4c2]">Safe, reliable, sustainable lithium-based energy storage for critical infrastructure and intelligent energy.</p></div><div><div className="font-monoish text-[10px] font-bold text-[#d9f545]">EXPLORE</div><div className="mt-5 flex flex-col gap-3 text-sm text-[#aab4c2]"><button type="button" onClick={() => scrollToId('technology')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-technology">Technology</button><button type="button" onClick={() => scrollToId('applications')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-applications">Applications</button><button type="button" onClick={() => scrollToId('insights')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-insights">Insights</button></div></div><div><div className="font-monoish text-[10px] font-bold text-[#d9f545]">CONNECT</div><div className="mt-5 flex flex-col gap-3 text-sm text-[#aab4c2]"><a href="mailto:sales@powerionix.com" className="w-fit hover:text-[#f3f0e6]" data-testid="link-footer-email">sales@powerionix.com</a><a href="tel:+917798643935" className="w-fit hover:text-[#f3f0e6]" data-testid="link-footer-phone">+91 77986 43935</a><button type="button" onClick={() => scrollToId('contact')} className="w-fit hover:text-[#f3f0e6]" data-testid="button-footer-contact">Start a project</button></div></div><div><div className="font-monoish text-[10px] font-bold text-[#d9f545]">OFFICE</div><p className="mt-5 text-sm leading-6 text-[#aab4c2]">T-54-2302, Amanora Park Town<br />Hadapsar, Pune — 411028<br />India</p></div></div><div className="flex flex-col justify-between gap-4 pt-6 text-[10px] text-[#7f8b9b] sm:flex-row"><span>© 2026 Power Ionix</span><span>BUILT FOR CRITICAL WORK <span className="mx-2 text-[#ef765b]">/</span> BUILT TO LAST</span></div></div></footer>;
 }
 
 function Home() {

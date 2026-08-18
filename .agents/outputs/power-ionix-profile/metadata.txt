@@ -1,0 +1,2 @@
+pages=3
+metadata={'format': 'PDF 1.7', 'title': 'Microsoft Word - Letter Head 01.01.2026', 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': 'Microsoft: Print To PDF', 'creationDate': "D:20260106220647+05'30'", 'modDate': "D:20260106220647+05'30'", 'trapped': '', 'encryption': None}

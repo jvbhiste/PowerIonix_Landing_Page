@@ -23,8 +23,8 @@ const articles = [
     id: 'fleet-uptime',
     tag: 'Application note',
     date: 'POWER IONIX',
-    title: 'Choosing the right chemistry for electric mobility',
-    excerpt: 'When high energy density and compact form factor matter, NMC and NCA lithium-ion packs can change the system design.',
+    title: 'Choosing the right LiFePO₄ configuration for mobility',
+    excerpt: 'Voltage, capacity, duty cycle, safety, and service life all shape the right battery system for electric mobility.',
     read: '5 min read',
   },
   {
@@ -73,6 +73,7 @@ function BatteryMark() {
           <div className="mb-2 flex justify-between font-monoish text-[10px]"><span>CHEMISTRY OPTIONS</span><span>LI / CUSTOM</span></div>
           <div className="h-2 border border-[#202b3f] p-[2px]"><div className="h-full w-[88%] bg-[#202b3f]" /></div>
           <div className="mt-5 font-display text-5xl leading-none sm:text-6xl">holds<br /><i>the line.</i></div>
+          <div className="mt-5 max-w-[205px] border-l-2 border-[#202b3f] pl-3 font-monoish text-[9px] font-bold leading-4 tracking-[.08em]">ENGINEERED FOR SAFETY.<br />BUILT FOR LONG SERVICE LIFE.</div>
         </div>
       </div>
       <div className="absolute left-[8%] top-[12%] h-20 w-20 border border-[#202b3f]/50 bg-[#f3f0e6]/80 backdrop-blur-sm sm:left-[3%] sm:top-[17%]">
@@ -140,7 +141,7 @@ function Technology() {
   const specs = [
      { icon: Thermometer, number: 'LiFePO₄', label: 'safety-first chemistry', copy: 'Thermal stability, long cycle life, enhanced safety, and responsible performance.' },
      { icon: ShieldCheck, number: 'BMS', label: 'system intelligence', copy: 'Advanced battery management, robust mechanical design, and optimized thermal control.' },
-     { icon: Radio, number: 'NMC / NCA', label: 'high-energy option', copy: 'Compact, high-density packs for automotive and electric mobility applications.' },
+     { icon: Radio, number: 'CUSTOM', label: 'application-fit configuration', copy: 'Voltage, capacity, enclosure, and monitoring tailored to the way your system operates.' },
   ];
   return (
     <section id="technology" className="relative overflow-hidden bg-[#202b3f] py-24 text-[#f3f0e6] sm:py-32" data-testid="section-technology">

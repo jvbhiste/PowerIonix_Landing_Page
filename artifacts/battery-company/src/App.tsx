@@ -132,7 +132,7 @@ function Hero() {
         </div>
         <div className="relative lg:pt-3"><BatteryMark /></div>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 flex h-10 items-center overflow-hidden border-t border-[#202b3f]/15 bg-[#d9f545]"><div className="flex min-w-max animate-[pulse-line_9s_linear_infinite] items-center gap-10 whitespace-nowrap px-5 text-[10px] font-bold tracking-[.22em] text-[#202b3f]"><span>ENERGY WITHOUT EXCUSES</span><span>+ + +</span><span>THERMAL CONTROL / BMS / SERVICEABILITY</span><span>+ + +</span><span>ENERGY WITHOUT EXCUSES</span><span>+ + +</span><span>THERMAL CONTROL / BMS / SERVICEABILITY</span></div></div>
+      <div className="absolute bottom-0 left-0 right-0 flex h-10 items-center overflow-hidden border-t border-[#202b3f]/15 bg-[#d9f545]"><div className="ticker-line flex min-w-max items-center gap-10 whitespace-nowrap px-5 text-[10px] font-bold tracking-[.22em] text-[#202b3f]"><span>ENERGY WITHOUT EXCUSES</span><span>+ + +</span><span>THERMAL CONTROL / BMS / SERVICEABILITY</span><span>+ + +</span><span>ENERGY WITHOUT EXCUSES</span><span>+ + +</span><span>THERMAL CONTROL / BMS / SERVICEABILITY</span></div></div>
     </section>
   );
 }

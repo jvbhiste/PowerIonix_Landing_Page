@@ -182,10 +182,16 @@
 .reveal-delay-3 { animation-delay: .36s; }
 .float-slow { animation: float-slow 8s ease-in-out infinite; }
 .pulse-line { animation: pulse-line 2.8s ease-in-out infinite; transform-origin: left; }
+.ticker-line { animation: ticker-line 22s linear infinite; }
 
 @keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes float-slow { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
 @keyframes pulse-line { 0%, 100% { opacity: .25; transform: scaleX(.75); } 50% { opacity: 1; transform: scaleX(1); } }
+@keyframes ticker-line { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-line { animation: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }

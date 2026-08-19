@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: contact
+    description: Contact form operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /contact:
+    post:
+      operationId: submitContactInquiry
+      tags: [contact]
+      summary: Submit a website contact inquiry
+      description: Delivers a qualified Power Ionix website inquiry to the sales team.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInquiryInput"
+      responses:
+        "202":
+          description: Inquiry accepted for delivery
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactInquiryStatus"
+        "400":
+          description: Invalid inquiry
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "502":
+          description: Email delivery failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +66,44 @@ components:
           type: string
       required:
         - status
+    ContactInquiryInput:
+      type: object
+      additionalProperties: false
+      required: [name, email, company, interest, message]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        email:
+          type: string
+          pattern: '^\S+@\S+\.\S+$'
+          maxLength: 254
+        company:
+          type: string
+          minLength: 1
+          maxLength: 160
+        interest:
+          type: string
+          minLength: 1
+          maxLength: 100
+        message:
+          type: string
+          minLength: 1
+          maxLength: 5000
+    ContactInquiryStatus:
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [accepted]
+    ApiError:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: string
 

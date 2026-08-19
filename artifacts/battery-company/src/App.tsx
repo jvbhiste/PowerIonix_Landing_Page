@@ -1,23 +1,27 @@
 import { type FormEvent, type ReactNode, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Building2, Check, CircuitBoard, Factory, Menu, Radio, ShieldCheck, Thermometer, Truck, X, Zap } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Building2, Check, Factory, Menu, Radio, ShieldCheck, Thermometer, Truck, X, Zap } from 'lucide-react';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import powerIonixLogo from '@assets/power-ionix/power-ionix-logo.png';
+import lfpBatteryGraphic from '@assets/0_IMG_8373_1787088142990.jpeg';
 
 const queryClient = new QueryClient();
 
 const articles = [
   {
-    id: 'thermal-window',
-    tag: 'Chemistry brief',
-    date: 'POWER IONIX',
-    title: 'Why LiFePO₄ is built for critical power',
-    excerpt: 'Thermal stability, long cycle life, and enhanced safety for UPS, telecom, marine, renewable, and stationary storage systems.',
+    id: 'lfp-battery-works',
+    tag: 'Power Ionix / LinkedIn',
+    date: 'LFP · ENERGY STORAGE',
+    title: 'How an LFP battery works',
+    excerpt: 'A clear look at charge, discharge, lithium-ion movement, and why LiFePO₄ supports safer, longer-lasting energy storage.',
     read: '6 min read',
+    image: lfpBatteryGraphic,
+    sourceUrl: 'https://www.linkedin.com/posts/power-ionix_lithiumironphosphate-lfp-energystorage-activity-7483978770295750657-SLQH',
+    body: 'A lithium iron phosphate battery stores and releases energy through the movement of lithium ions between the anode and cathode. During discharge, lithium ions move toward the cathode to power the connected system. During charge, the process reverses and the cell stores energy for the next cycle.\n\nFor energy storage, LiFePO₄ is valued for thermal stability, long cycle life, cobalt-free chemistry, and dependable performance. Those characteristics make it a strong fit for critical power, telecom, renewable energy, and other applications where safety and service life matter.',
   },
   {
     id: 'fleet-uptime',
@@ -26,6 +30,9 @@ const articles = [
     title: 'Choosing the right LiFePO₄ configuration for mobility',
     excerpt: 'Voltage, capacity, duty cycle, safety, and service life all shape the right battery system for electric mobility.',
     read: '5 min read',
+    image: undefined,
+    sourceUrl: undefined,
+    body: 'Every battery system begins with the way it will be used. Voltage, capacity, duty cycle, operating temperature, enclosure, service life, and compliance requirements all influence the final configuration.\n\nA system designed around the real operating profile is easier to integrate, safer to service, and more dependable over its lifecycle.',
   },
   {
     id: 'second-life',
@@ -34,6 +41,20 @@ const articles = [
     title: 'Custom battery design starts with the duty cycle',
     excerpt: 'Energy density, power output, operating temperature, service life, and compliance all shape the right configuration.',
     read: '7 min read',
+    image: undefined,
+    sourceUrl: undefined,
+    body: 'Customization is more than choosing a voltage and capacity. It means aligning the chemistry, battery management system, mechanical design, thermal strategy, monitoring, and service plan with the application.\n\nThat systems view helps Power Ionix deliver dependable battery solutions across demanding environments.',
+  },
+  {
+    id: 'lfp-longevity',
+    tag: 'Power Ionix / LinkedIn',
+    date: 'LFP · BATTERY TECHNOLOGY',
+    title: 'Why LFP batteries last longer',
+    excerpt: 'LiFePO₄ chemistry delivers consistent performance, less degradation, and dependable service life for energy-storage systems.',
+    read: '3 min read',
+    image: undefined,
+    sourceUrl: 'https://www.linkedin.com/posts/power-ionix_energystorage-lfpbattery-batterytechnology-activity-7495801843395248128-YAjU',
+    body: 'Built with Lithium Iron Phosphate (LiFePO₄) chemistry, LFP batteries are designed for consistent, reliable performance over a long service life.\n\nLess degradation means more dependable energy storage, better efficiency, and fewer interruptions for the systems that rely on them. When durability matters, the chemistry is part of the solution.',
   },
 ];
 
@@ -173,16 +194,17 @@ function Applications() {
 
 function Insights() {
   const [active, setActive] = useState<string | null>(null);
+  const featured = articles[0];
   return (
     <section id="insights" className="bg-[#f3f0e6] py-24 sm:py-32" data-testid="section-insights">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        <div className="flex items-end justify-between border-b border-[#202b3f]/20 pb-7"><div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#607083]"><span className="h-px w-8 bg-[#ef765b]" /> FIELD NOTES</div><h2 className="mt-5 text-5xl tracking-[-.05em] text-[#202b3f] sm:text-6xl">Read the room.</h2></div><span className="hidden font-monoish text-[10px] text-[#607083] sm:block">LATEST / 03</span></div>
+        <div className="flex items-end justify-between border-b border-[#202b3f]/20 pb-7"><div><div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#607083]"><span className="h-px w-8 bg-[#ef765b]" /> FIELD NOTES</div><h2 className="mt-5 text-5xl tracking-[-.05em] text-[#202b3f] sm:text-6xl">Read the room.</h2></div><span className="hidden font-monoish text-[10px] text-[#607083] sm:block">LATEST / 04</span></div>
         <div className="mt-10 grid gap-0 lg:grid-cols-[1.1fr_.9fr]">
-          <article className="group border-b border-[#202b3f]/20 pb-9 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-12" data-testid="card-article-featured"><div className="relative flex h-[230px] items-end overflow-hidden bg-[#d9f545] p-6 sm:h-[310px]"><div className="absolute right-10 top-8 h-36 w-36 rounded-full border border-[#202b3f]/40 sm:h-52 sm:w-52"><div className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 border border-[#202b3f] sm:h-36 sm:w-36"><div className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ef765b]" /></div></div><CircuitBoard className="absolute left-7 top-7 text-[#202b3f]" size={27} strokeWidth={1.2} /><span className="relative font-monoish text-[10px] font-bold text-[#202b3f]">FIELD NOTES / 006</span></div><div className="mt-7"><div className="flex items-center gap-3 font-monoish text-[10px] font-bold text-[#ef765b]"><span>{articles[0].tag}</span><span className="text-[#607083]">—</span><span className="text-[#607083]">{articles[0].date}</span></div><h3 className="mt-4 max-w-[590px] text-3xl leading-[1.02] tracking-[-.04em] text-[#202b3f] sm:text-4xl">{articles[0].title}</h3><p className="mt-4 max-w-[530px] text-sm leading-6 text-[#607083]">{articles[0].excerpt}</p><button type="button" onClick={() => setActive(articles[0].id)} className="mt-7 flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid="button-read-thermal-window">READ ARTICLE <ArrowUpRight size={15} className="text-[#ef765b] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></button></div></article>
+          <article className="group border-b border-[#202b3f]/20 pb-9 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-12" data-testid="card-article-featured"><div className="relative flex h-[230px] items-end overflow-hidden bg-[#0c192a] p-0 sm:h-[310px]">{featured.image && <img src={featured.image} alt={featured.title} className="absolute inset-0 h-full w-full object-contain" />}<div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[#0c192a]/90 px-6 py-3"><span className="font-monoish text-[10px] font-bold text-[#f3f0e6]">LINKEDIN POST / LFP</span><span className="text-[10px] font-bold tracking-[.12em] text-[#d9f545]">POWER IONIX</span></div></div><div className="mt-7"><div className="flex items-center gap-3 font-monoish text-[10px] font-bold text-[#ef765b]"><span>{featured.tag}</span><span className="text-[#607083]">—</span><span className="text-[#607083]">{featured.date}</span></div><h3 className="mt-4 max-w-[590px] text-3xl leading-[1.02] tracking-[-.04em] text-[#202b3f] sm:text-4xl">{featured.title}</h3><p className="mt-4 max-w-[530px] text-sm leading-6 text-[#607083]">{featured.excerpt}</p><button type="button" onClick={() => setActive(featured.id)} className="mt-7 flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid={`button-read-${featured.id}`}>READ ARTICLE <ArrowUpRight size={15} className="text-[#ef765b] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></button></div></article>
           <div className="divide-y divide-[#202b3f]/20 lg:pl-12">{articles.slice(1).map((article) => <article key={article.id} className="group py-8 first:pt-0 last:pb-0 lg:first:pt-0" data-testid={`card-article-${article.id}`}><div className="flex items-center justify-between font-monoish text-[10px] font-bold text-[#607083]"><span className="text-[#ef765b]">{article.tag}</span><span>{article.date}</span></div><h3 className="mt-4 max-w-[500px] text-2xl leading-tight tracking-[-.035em] text-[#202b3f]">{article.title}</h3><p className="mt-3 max-w-[470px] text-sm leading-6 text-[#607083]">{article.excerpt}</p><button type="button" onClick={() => setActive(article.id)} className="mt-5 flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#202b3f]" data-testid={`button-read-${article.id}`}>READ {article.read.toUpperCase()} <ArrowRight size={14} className="text-[#ef765b] transition-transform group-hover:translate-x-1" /></button></article>)}</div>
         </div>
       </div>
-      {active && <div className="fixed inset-0 z-50 grid place-items-center bg-[#202b3f]/70 p-5" role="dialog" aria-modal="true" aria-label="Article preview" data-testid="dialog-article"><div className="relative max-h-[90vh] w-full max-w-[650px] overflow-auto bg-[#f3f0e6] p-7 sm:p-10"><button type="button" onClick={() => setActive(null)} className="absolute right-5 top-5 grid h-9 w-9 place-items-center border border-[#202b3f]/20" aria-label="Close article preview" data-testid="button-close-article"><X size={17} /></button>{(() => { const article = articles.find((item) => item.id === active) ?? articles[0]; return <><div className="font-monoish text-[10px] font-bold text-[#ef765b]">{article.tag} / {article.date}</div><h3 className="mt-6 max-w-[530px] text-4xl leading-none tracking-[-.04em] text-[#202b3f]">{article.title}</h3><p className="mt-7 text-base leading-7 text-[#607083]">{article.excerpt}</p><div className="mt-8 border-t border-[#202b3f]/20 pt-7 text-sm leading-7 text-[#465267]"><p>The work is less about a single breakthrough than a series of disciplined choices: understand the duty cycle, give the controls room to think, and make the service path obvious from day one.</p><p className="mt-4">That is how an energy system earns trust — one uneventful shift at a time.</p></div></>; })()}</div></div>}
+      {active && <div className="fixed inset-0 z-50 grid place-items-center bg-[#202b3f]/70 p-5" role="dialog" aria-modal="true" aria-label="Article preview" data-testid="dialog-article"><div className="relative max-h-[90vh] w-full max-w-[650px] overflow-auto bg-[#f3f0e6] p-7 sm:p-10"><button type="button" onClick={() => setActive(null)} className="absolute right-5 top-5 grid h-9 w-9 place-items-center border border-[#202b3f]/20" aria-label="Close article preview" data-testid="button-close-article"><X size={17} /></button>{(() => { const article = articles.find((item) => item.id === active) ?? articles[0]; return <><div className="font-monoish text-[10px] font-bold text-[#ef765b]">{article.tag} / {article.date}</div>{article.image && <img src={article.image} alt="" className="mt-6 w-full border border-[#202b3f]/15 bg-[#0c192a] object-contain" />}<h3 className="mt-6 max-w-[530px] text-4xl leading-none tracking-[-.04em] text-[#202b3f]">{article.title}</h3><p className="mt-7 text-base leading-7 text-[#607083]">{article.excerpt}</p><div className="mt-8 border-t border-[#202b3f]/20 pt-7 text-sm leading-7 text-[#465267]">{article.body.split('\n\n').map((paragraph) => <p key={paragraph} className="mb-4 last:mb-0">{paragraph}</p>)}</div>{article.sourceUrl && <a href={article.sourceUrl} target="_blank" rel="noreferrer" className="mt-8 flex w-fit items-center gap-2 border-b border-[#202b3f] pb-2 text-xs font-bold tracking-[.1em] text-[#202b3f]">VIEW ORIGINAL LINKEDIN POST <ArrowUpRight size={15} className="text-[#ef765b]" /></a>}</>; })()}</div></div>}
     </section>
   );
 }

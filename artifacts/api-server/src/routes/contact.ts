@@ -7,6 +7,7 @@ import { Router, type IRouter } from "express";
 
 const router: IRouter = Router();
 const salesEmail = "sales@powerionix.com";
+const senderEmail = "website@powerionix.com";
 
 function clean(value: string): string {
   return value.trim();
@@ -45,7 +46,7 @@ router.post("/contact", async (req, res): Promise<void> => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: `Power Ionix Website <${salesEmail}>`,
+        from: `Power Ionix Website <${senderEmail}>`,
         to: [salesEmail],
         reply_to: inquiry.email,
         subject: `New website inquiry from ${subjectValue(inquiry.name)}`,
@@ -75,7 +76,15 @@ router.post("/contact", async (req, res): Promise<void> => {
       return;
     }
 
-    req.log.info("Contact inquiry accepted for delivery");
+    const providerPayload = (await response.json().catch(() => null)) as {
+      id?: unknown;
+    } | null;
+    const emailId =
+      providerPayload && typeof providerPayload.id === "string"
+        ? providerPayload.id
+        : undefined;
+
+    req.log.info({ emailId }, "Contact inquiry accepted for delivery");
     res.status(202).json(SubmitContactInquiryResponse.parse({ status: "accepted" }));
   } catch (err) {
     req.log.error({ err }, "Contact inquiry delivery failed");

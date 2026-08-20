@@ -36,6 +36,16 @@ const articles = [
     sourceUrl: 'https://www.linkedin.com/posts/power-ionix_energystorage-lfpbattery-batterytechnology-activity-7495801843395248128-YAjU',
     body: 'Built with Lithium Iron Phosphate (LiFePO₄) chemistry, LFP batteries are designed for consistent, reliable performance over a long service life.\n\nLess degradation means more dependable energy storage, better efficiency, and fewer interruptions for the systems that rely on them. When durability matters, the chemistry is part of the solution.',
   },
+  {
+    id: 'bms-battery-safety',
+    tag: 'Power Ionix / LinkedIn',
+    date: 'BMS · BATTERY SAFETY',
+    title: 'The BMS behind a dependable battery',
+    excerpt: 'A reliable battery management system turns lithium-ion chemistry into a monitored, protected, and serviceable energy system.',
+    read: '3 min',
+    sourceUrl: 'https://www.linkedin.com/posts/power-ionix_lithiumionbattery-bms-batterymanagementsystem-activity-7496058877390635008-uwiy',
+    body: 'A battery management system is the control layer that helps a lithium-ion battery operate safely and consistently. It monitors cell voltage, current, temperature, and state of charge so the pack can respond to real operating conditions.\n\nFor LiFePO₄ systems, BMS design is central to cell balancing and protection from overcharge, deep discharge, overcurrent, and abnormal temperatures. In critical applications, those protections work alongside thermal management, mechanical design, testing, and serviceability.\n\nThe right question is not only which cells are inside the battery, but how the entire system is monitored, protected, and supported over its working life.',
+  },
 ];
 
 const applications = [

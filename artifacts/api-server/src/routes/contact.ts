@@ -6,8 +6,8 @@ import {
 import { Router, type IRouter } from "express";
 
 const router: IRouter = Router();
-const salesEmail = "sales@powerionix.com";
-const senderEmail = "website@powerionix.com";
+const salesEmail = "sales@mail.powerionix.com";
+const senderEmail = "sales@mail.powerionix.com";
 
 function clean(value: string): string {
   return value.trim();

@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PageLayout } from '@/components/site-layout';
 import { useSeo } from '@/hooks/use-seo';
-import { VOLTAGE_PLATFORMS } from '@/data/products';
+import { VOLTAGE_PLATFORMS, systemDisciplines, orderingSteps } from '@/data/products';
 
 const CANONICAL = 'https://powerionix.com/products';
 
@@ -114,28 +114,7 @@ export default function Products() {
                 </a>
               </div>
               <div className="flex flex-col gap-0 divide-y divide-[#f3f0e6]/15">
-                {[
-                  {
-                    label: 'LiFePO₄ cells',
-                    text: 'Lithium iron phosphate cells selected for cycle life, temperature range, and application duty cycle.',
-                  },
-                  {
-                    label: 'Battery Management System',
-                    text: 'BMS with cell balancing, protection functions, SoC/SoH estimation, and external communication interfaces.',
-                  },
-                  {
-                    label: 'Mechanical design',
-                    text: 'Enclosure, busbars, connectors, and mounting designed for the installation environment.',
-                  },
-                  {
-                    label: 'Thermal management',
-                    text: 'Passive or active thermal management to keep cells within their optimal temperature window.',
-                  },
-                  {
-                    label: 'Serviceability',
-                    text: 'Design for in-field maintenance, replacement, and long-term support throughout the system\'s working life.',
-                  },
-                ].map(({ label, text }) => (
+                {systemDisciplines.map(({ label, text }) => (
                   <div key={label} className="py-6">
                     <div className="text-sm font-semibold text-[#f3f0e6]">{label}</div>
                     <p className="mt-2 text-sm leading-6 text-[#aab4c2]">{text}</p>
@@ -157,11 +136,7 @@ export default function Products() {
               <span className="font-display italic text-[#4f6074]">or quotation.</span>
             </h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-3">
-              {[
-                { step: '01', label: 'Describe your application', detail: 'Tell us the voltage, capacity, backup duration, environment, and any specific standards or interfaces required.' },
-                { step: '02', label: 'We review and spec', detail: 'PowerIonix reviews your requirements and proposes a system configuration with technical details.' },
-                { step: '03', label: 'Quotation and delivery', detail: 'We provide a formal quotation. Once confirmed, we proceed to assembly and delivery.' },
-              ].map(({ step, label, detail }) => (
+              {orderingSteps.map(({ step, label, detail }) => (
                 <div key={step} className="border border-[#202b3f]/15 bg-[#f3f0e6] p-6">
                   <div className="font-monoish text-[10px] font-bold tracking-[.14em] text-[#ef765b]">{step}</div>
                   <h3 className="mt-3 text-lg font-semibold text-[#202b3f]">{label}</h3>

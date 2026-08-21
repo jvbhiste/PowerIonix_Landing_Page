@@ -24,10 +24,11 @@ import { articles } from '@/data/articles';
 const queryClient = new QueryClient();
 
 const applications = [
-  { icon: Building2, label: 'UPS & data centers', text: '24V, 48V, and high-voltage LiFePO₄ systems for backup power, fast recharge, and low maintenance.' },
-  { icon: Radio, label: 'Telecommunications', text: '48V indoor and outdoor systems with high-temperature tolerance and remote monitoring capability.' },
-  { icon: Truck, label: 'Automotive & mobility', text: 'Traction and auxiliary packs for EVs, e-rickshaws, AGVs, and specialty vehicles.' },
-  { icon: Factory, label: 'Marine & industrial', text: 'Corrosion-resistant marine systems plus reliable backup, automation, and hybrid energy solutions.' },
+  { icon: Building2, label: 'UPS & data centers', href: '/applications/ups-data-centers', text: '24V, 48V, and high-voltage LiFePO₄ systems for backup power, fast recharge, and low maintenance.' },
+  { icon: Radio, label: 'Telecommunications', href: '/applications/telecommunications', text: '48V indoor and outdoor systems with high-temperature tolerance and remote monitoring capability.' },
+  { icon: Truck, label: 'Automotive & mobility', href: '/applications/electric-mobility', text: 'Traction and auxiliary packs for EVs, e-rickshaws, AGVs, and specialty vehicles.' },
+  { icon: Factory, label: 'Marine & industrial', href: '/applications/marine-industrial', text: 'Corrosion-resistant marine systems plus reliable backup, automation, and hybrid energy solutions.' },
+  { icon: Zap, label: 'Solar & BESS', href: '/applications/solar-bess', text: 'LFP battery energy storage for residential, commercial, and grid-scale solar storage with long cycle life.' },
 ];
 
 type FormState = { name: string; email: string; company: string; interest: string; message: string };
@@ -143,8 +144,8 @@ function Applications() {
           <p className="max-w-[300px] text-sm leading-6 text-[#607083]">From backup power to electric mobility, our systems are tailored to demanding applications and real operating conditions.</p>
         </div>
         <div className="mt-12 divide-y divide-[#202b3f]/20 border-b border-[#202b3f]/20">
-          {applications.map(({ icon: Icon, label, text }, index) => (
-            <a href="/applications" key={label} className="group grid w-full items-center gap-5 py-7 text-left transition-colors hover:bg-[#d9f545]/30 sm:grid-cols-[80px_1fr_1fr_40px]" data-testid={`button-application-${index}`}>
+          {applications.map(({ icon: Icon, label, href, text }, index) => (
+            <a href={href} key={label} className="group grid w-full items-center gap-5 py-7 text-left transition-colors hover:bg-[#d9f545]/30 sm:grid-cols-[80px_1fr_1fr_40px]" data-testid={`button-application-${index}`}>
               <span className="font-monoish text-[10px] text-[#607083]">0{index + 1}</span>
               <span className="flex items-center gap-4 text-xl font-semibold tracking-[-.03em] text-[#202b3f] sm:text-2xl"><span className="grid h-11 w-11 place-items-center border border-[#202b3f]/20"><Icon size={20} strokeWidth={1.4} /></span>{label}</span>
               <span className="max-w-[340px] text-sm leading-6 text-[#607083] sm:justify-self-end">{text}</span>

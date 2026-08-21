@@ -4,6 +4,12 @@ import { PageLayout } from '@/components/site-layout';
 import { useSeo } from '@/hooks/use-seo';
 import NotFound from '@/pages/not-found';
 
+interface ProductRef {
+  name: string;
+  spec: string;
+  anchor: string;
+}
+
 interface AppData {
   slug: string;
   icon: React.ElementType;
@@ -16,6 +22,7 @@ interface AppData {
   detail: string[];
   faqs: { q: string; a: string }[];
   relatedSlugs: string[];
+  relevantProducts: ProductRef[];
 }
 
 const ALL_APPS: AppData[] = [
@@ -58,6 +65,10 @@ const ALL_APPS: AppData[] = [
       },
     ],
     relatedSlugs: ['telecommunications', 'marine-industrial'],
+    relevantProducts: [
+      { name: '24V LFP System', spec: 'Rack-mount UPS strings, 8S LiFePO₄, Modbus / RS485 BMS', anchor: 'product-24v-lfp' },
+      { name: '48V LFP System', spec: 'Large UPS strings, data-centre backup, CANbus / Modbus BMS', anchor: 'product-48v-lfp' },
+    ],
   },
   {
     slug: 'telecommunications',
@@ -98,6 +109,9 @@ const ALL_APPS: AppData[] = [
       },
     ],
     relatedSlugs: ['ups-data-centers', 'marine-industrial'],
+    relevantProducts: [
+      { name: '48V LFP System', spec: 'Telecom tower backup, high-temperature LFP, remote BMS telemetry', anchor: 'product-48v-lfp' },
+    ],
   },
   {
     slug: 'solar-bess',
@@ -138,6 +152,10 @@ const ALL_APPS: AppData[] = [
       },
     ],
     relatedSlugs: ['ups-data-centers', 'marine-industrial'],
+    relevantProducts: [
+      { name: '48V LFP System', spec: 'Behind-the-meter residential & C&I solar storage, CANbus inverter integration', anchor: 'product-48v-lfp' },
+      { name: 'Custom Voltage System', spec: 'Grid-scale & high-voltage BESS modules, engineered to project specification', anchor: 'product-custom-voltage' },
+    ],
   },
   {
     slug: 'electric-mobility',
@@ -178,6 +196,9 @@ const ALL_APPS: AppData[] = [
       },
     ],
     relatedSlugs: ['solar-bess', 'marine-industrial'],
+    relevantProducts: [
+      { name: 'Custom Voltage System', spec: 'EV traction packs — 48V, 60V, 72V, and custom; vibration-tolerant BMS', anchor: 'product-custom-voltage' },
+    ],
   },
   {
     slug: 'marine-industrial',
@@ -218,10 +239,35 @@ const ALL_APPS: AppData[] = [
       },
     ],
     relatedSlugs: ['ups-data-centers', 'telecommunications'],
+    relevantProducts: [
+      { name: 'Custom Voltage System', spec: 'IP54–IP67 enclosures, corrosion-resistant construction, custom form factors', anchor: 'product-custom-voltage' },
+      { name: '24V LFP System', spec: 'Control system & emergency backup power, low self-discharge, long standby life', anchor: 'product-24v-lfp' },
+    ],
   },
 ];
 
 const SLUG_MAP = new Map(ALL_APPS.map((a) => [a.slug, a]));
+
+function ProductCard({ product }: { product: ProductRef }) {
+  return (
+    <a
+      href={`/products#${product.anchor}`}
+      className="group flex flex-col gap-4 border border-[#202b3f]/20 bg-white p-6 transition-colors hover:border-[#202b3f]/50"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="font-monoish text-[10px] font-bold tracking-[.14em] text-[#ef765b]">PRODUCT</div>
+        <ArrowUpRight size={14} className="shrink-0 text-[#607083] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </div>
+      <div>
+        <div className="text-base font-bold tracking-[-.01em] text-[#202b3f]">{product.name}</div>
+        <div className="mt-2 text-sm leading-6 text-[#607083]">{product.spec}</div>
+      </div>
+      <div className="mt-auto flex items-center gap-1.5 text-[11px] font-bold tracking-[.08em] text-[#ef765b]">
+        VIEW SPECIFICATIONS <ArrowUpRight size={11} />
+      </div>
+    </a>
+  );
+}
 
 function RelatedCard({ slug }: { slug: string }) {
   const app = SLUG_MAP.get(slug);
@@ -377,6 +423,31 @@ export default function ApplicationDetailPage() {
                   </summary>
                   <p className="mt-4 max-w-[760px] text-[15px] leading-7 text-[#607083]">{a}</p>
                 </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Relevant Products */}
+        <section className="bg-[#202b3f] py-16 sm:py-20">
+          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+            <div className="mb-8 flex items-center justify-between">
+              <div className="flex items-center gap-3 text-[10px] font-bold tracking-[.2em] text-[#d9f545]">
+                <span className="h-px w-8 bg-[#ef765b]" /> RELEVANT PRODUCTS
+              </div>
+              <a href="/products" className="text-[11px] font-bold tracking-[.1em] text-[#aab4c2] hover:text-[#f3f0e6]">
+                ALL PRODUCTS →
+              </a>
+            </div>
+            <h2 className="mb-3 text-3xl font-medium leading-[1.0] tracking-[-.04em] text-[#f3f0e6] sm:text-4xl">
+              PowerIonix systems for this application
+            </h2>
+            <p className="mb-10 max-w-[560px] text-[15px] leading-7 text-[#aab4c2]">
+              Each system is engineered to match the specific demands of this application — not a generic catalogue configuration.
+            </p>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {app.relevantProducts.map((product) => (
+                <ProductCard key={product.anchor} product={product} />
               ))}
             </div>
           </div>

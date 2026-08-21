@@ -13,11 +13,7 @@ import About from '@/pages/about';
 import LiFePO4Batteries from '@/pages/lifepo4-batteries';
 import Products from '@/pages/products';
 import ApplicationsPage from '@/pages/applications-page';
-import UPSDataCenters from '@/pages/applications/ups-data-centers';
-import Telecommunications from '@/pages/applications/telecommunications';
-import AutomotiveMobility from '@/pages/applications/automotive-mobility';
-import MarineIndustrial from '@/pages/applications/marine-industrial';
-import SolarBess from '@/pages/applications/solar-bess';
+import ApplicationDetailPage from '@/pages/application-detail-page';
 import InsightsPage from '@/pages/insights-page';
 import ContactPage from '@/pages/contact-page';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
@@ -384,11 +380,7 @@ function Router() {
         <Route path="/lifepo4-batteries" component={LiFePO4Batteries} />
         <Route path="/products" component={Products} />
         <Route path="/applications" component={ApplicationsPage} />
-        <Route path="/applications/ups-data-centers" component={UPSDataCenters} />
-        <Route path="/applications/telecommunications" component={Telecommunications} />
-        <Route path="/applications/automotive-mobility" component={AutomotiveMobility} />
-        <Route path="/applications/marine-industrial" component={MarineIndustrial} />
-        <Route path="/applications/solar-bess" component={SolarBess} />
+        <Route path="/applications/:slug" component={ApplicationDetailPage} />
         <Route path="/insights" component={InsightsPage} />
         <Route path="/about" component={About} />
         <Route path="/contact" component={ContactPage} />

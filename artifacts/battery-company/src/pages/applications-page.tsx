@@ -8,7 +8,6 @@ const apps = [
   {
     icon: Building2,
     slug: 'ups-data-centers',
-    href: '/applications/ups-data-centers',
     area: 'UPS & Data Centers',
     keywords: 'LiFePO4 UPS battery · Data center backup power',
     intro:
@@ -21,7 +20,6 @@ const apps = [
   {
     icon: Radio,
     slug: 'telecommunications',
-    href: '/applications/telecommunications',
     area: 'Telecommunications',
     keywords: 'LiFePO4 telecom battery · 48V backup power · Tower battery',
     intro:
@@ -33,8 +31,7 @@ const apps = [
   },
   {
     icon: Truck,
-    slug: 'automotive-mobility',
-    href: '/applications/automotive-mobility',
+    slug: 'electric-mobility',
     area: 'Automotive & Electric Mobility',
     keywords: 'LFP battery pack · EV battery · e-rickshaw battery',
     intro:
@@ -47,7 +44,6 @@ const apps = [
   {
     icon: Factory,
     slug: 'marine-industrial',
-    href: '/applications/marine-industrial',
     area: 'Marine & Industrial',
     keywords: 'Marine battery LFP · Industrial battery pack · Backup power',
     intro:
@@ -60,7 +56,6 @@ const apps = [
   {
     icon: Zap,
     slug: 'solar-bess',
-    href: '/applications/solar-bess',
     area: 'Solar & Renewable Energy Storage',
     keywords: 'LFP solar battery · BESS India · Battery Energy Storage System',
     intro:
@@ -116,7 +111,7 @@ export default function ApplicationsPage() {
         </section>
 
         {/* Application sections */}
-        {apps.map(({ icon: Icon, slug, href, area, keywords, intro, detail }, idx) => (
+        {apps.map(({ icon: Icon, slug, area, keywords, intro, detail }, idx) => (
           <section
             key={slug}
             id={slug}
@@ -134,18 +129,18 @@ export default function ApplicationsPage() {
                   </h2>
                   <p className="mt-3 font-monoish text-[10px] text-[#607083]">{keywords}</p>
                   <p className="mt-7 text-[15px] leading-7 text-[#607083]">{intro}</p>
-                  <div className="mt-8 flex flex-wrap gap-5">
+                  <div className="mt-8 flex flex-wrap items-center gap-6">
                     <a
-                      href={href}
-                      className="flex w-fit items-center gap-2 border-b border-[#202b3f] pb-2 text-xs font-bold tracking-[.1em] text-[#202b3f]"
+                      href={`/applications/${slug}`}
+                      className="flex items-center gap-2 border-b border-[#ef765b] pb-2 text-xs font-bold tracking-[.1em] text-[#202b3f]"
                     >
-                      FULL GUIDE <ArrowRight size={14} className="text-[#ef765b]" />
+                      LEARN MORE <ArrowRight size={14} className="text-[#ef765b]" />
                     </a>
                     <a
                       href="/contact"
-                      className="flex w-fit items-center gap-2 pb-2 text-xs font-bold tracking-[.1em] text-[#607083] hover:text-[#202b3f]"
+                      className="flex items-center gap-2 border-b border-[#202b3f]/40 pb-2 text-xs font-bold tracking-[.1em] text-[#607083]"
                     >
-                      DISCUSS THIS <ArrowUpRight size={14} />
+                      DISCUSS THIS APPLICATION <ArrowUpRight size={14} />
                     </a>
                   </div>
                 </div>

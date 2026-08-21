@@ -1,4 +1,5 @@
 import { Building2, Factory, Radio, Truck, Zap } from 'lucide-react';
+import { APPLICATION_SOCIAL_CARDS } from '@/data/application-social-cards';
 
 export interface ProductRef {
   name: string;
@@ -18,6 +19,8 @@ export interface AppData {
   keywords: string;
   seoTitle: string;
   seoDescription: string;
+  /** Absolute URL for og:image / twitter:image on the application detail page */
+  ogImage: string;
   breadcrumb: string;
   tagline: string;
   intro: string;
@@ -38,6 +41,7 @@ export const ALL_APPS: AppData[] = [
     seoTitle: 'LiFePO4 UPS Battery & Data Centre Backup Power India | PowerIonix',
     seoDescription:
       'PowerIonix LiFePO4 UPS battery systems for data centres and uninterruptible power supply applications across India. 24V, 48V, and high-voltage LFP strings with Modbus, CANbus, and RS485 BMS interfaces.',
+    ogImage: APPLICATION_SOCIAL_CARDS['ups-data-centers'].image,
     breadcrumb: 'UPS & Data Centers',
     tagline: 'BACKUP POWER · DATA CENTRES · UPS STRINGS',
     intro:
@@ -85,6 +89,7 @@ export const ALL_APPS: AppData[] = [
     seoTitle: '48V LiFePO4 Telecom Tower Battery India | PowerIonix',
     seoDescription:
       'PowerIonix 48V LFP battery systems for telecom towers, base stations, and exchange buildings across India. High-temperature tolerance, remote monitoring, and long backup hours for outdoor telecom sites.',
+    ogImage: APPLICATION_SOCIAL_CARDS.telecommunications.image,
     breadcrumb: 'Telecommunications',
     tagline: 'TELECOM TOWERS · BASE STATIONS · 48V BACKUP',
     intro:
@@ -131,6 +136,7 @@ export const ALL_APPS: AppData[] = [
     seoTitle: 'LFP Solar Battery & BESS India | Behind-the-Meter & Grid Scale | PowerIonix',
     seoDescription:
       'PowerIonix LiFePO4 battery energy storage systems for residential, commercial, and industrial solar storage in India. Behind-the-meter BESS and grid-scale LFP battery solutions with long cycle life.',
+    ogImage: APPLICATION_SOCIAL_CARDS['solar-bess'].image,
     breadcrumb: 'Solar & Renewable Energy Storage',
     tagline: 'SOLAR BESS · BEHIND-THE-METER · GRID STORAGE',
     intro:
@@ -178,6 +184,7 @@ export const ALL_APPS: AppData[] = [
     seoTitle: 'LFP EV Battery Pack India | E-Rickshaw, AGV & EV Traction | PowerIonix',
     seoDescription:
       'PowerIonix LiFePO4 traction battery packs for electric vehicles, e-rickshaws, AGVs, and electric forklifts in India. Custom voltage and form-factor LFP battery systems with vibration-tolerant BMS.',
+    ogImage: APPLICATION_SOCIAL_CARDS['electric-mobility'].image,
     breadcrumb: 'Electric Mobility',
     tagline: 'EV PACKS · E-RICKSHAW · AGV · TRACTION BATTERIES',
     intro:
@@ -224,6 +231,7 @@ export const ALL_APPS: AppData[] = [
     seoTitle: 'Marine LFP Battery & Industrial Backup Power India | PowerIonix',
     seoDescription:
       'PowerIonix LiFePO4 marine battery systems and industrial backup power with corrosion-resistant construction, high IP ratings, and custom enclosures for harsh environments across India.',
+    ogImage: APPLICATION_SOCIAL_CARDS['marine-industrial'].image,
     breadcrumb: 'Marine & Industrial',
     tagline: 'MARINE BATTERY · INDUSTRIAL BACKUP · CUSTOM ENCLOSURES',
     intro:

@@ -83,6 +83,7 @@ export default function ApplicationDetailPage() {
     title: app.seoTitle,
     description: app.seoDescription,
     canonical,
+    ogImage: app.ogImage,
   });
 
   return (

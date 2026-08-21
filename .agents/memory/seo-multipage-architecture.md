@@ -25,3 +25,10 @@ Nav uses plain `<a href>` tags for all links (both page links and hash links). H
 
 ## JSON-LD on sub-pages
 Each new page has its own BreadcrumbList JSON-LD. LiFePO4 page and InsightsPage also have FAQPage JSON-LD.
+
+## Social sharing metadata
+Application-page social tags must be present in the initial HTML response, not only updated by the browser-side SEO hook.
+
+**Why:** Social crawlers typically do not run the SPA's JavaScript, so client-side `useEffect` changes leave them with the generic homepage preview.
+
+**How to apply:** Generate an HTML document per application route during the Vite build and route the canonical production URLs to those documents. Keep the card metadata in a standalone, dependency-free data module so both the client and build-time metadata generator use the same source.

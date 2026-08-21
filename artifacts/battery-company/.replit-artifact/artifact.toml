@@ -20,6 +20,26 @@ serve = "static"
 publicDir = "artifacts/battery-company/dist/public"
 
 [[services.production.rewrites]]
+from = "/applications/ups-data-centers"
+to = "/applications/ups-data-centers/index.html"
+
+[[services.production.rewrites]]
+from = "/applications/telecommunications"
+to = "/applications/telecommunications/index.html"
+
+[[services.production.rewrites]]
+from = "/applications/solar-bess"
+to = "/applications/solar-bess/index.html"
+
+[[services.production.rewrites]]
+from = "/applications/electric-mobility"
+to = "/applications/electric-mobility/index.html"
+
+[[services.production.rewrites]]
+from = "/applications/marine-industrial"
+to = "/applications/marine-industrial/index.html"
+
+[[services.production.rewrites]]
 from = "/*"
 to = "/index.html"
 

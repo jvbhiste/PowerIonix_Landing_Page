@@ -98,7 +98,7 @@ export const VOLTAGE_PLATFORMS: VoltagePlatform[] = [
     desc: 'High-voltage packs for BESS, EV traction, and industrial applications. Configured to specific voltage, capacity, and form-factor requirements.',
     apps: ['Electric vehicles', 'BESS', 'Industrial', 'Marine'],
     appLinks: [
-      { label: 'Automotive & Mobility', href: '/applications/automotive-mobility' },
+      { label: 'Automotive & Mobility', href: '/applications/electric-mobility' },
       { label: 'Solar & BESS', href: '/applications/solar-bess' },
       { label: 'Marine & Industrial', href: '/applications/marine-industrial' },
     ],

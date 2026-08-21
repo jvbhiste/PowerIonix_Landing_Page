@@ -110,3 +110,51 @@ export const orderingSteps: OrderingStep[] = [
     detail: 'We provide a formal quotation. Once confirmed, we proceed to assembly and delivery.',
   },
 ];
+
+export interface ProductAppLink {
+  label: string;
+  href: string;
+}
+
+export interface VoltagePlatform {
+  id: string;
+  voltage: string;
+  desc: string;
+  apps: string[];
+  appLinks: ProductAppLink[];
+}
+
+export const VOLTAGE_PLATFORMS: VoltagePlatform[] = [
+  {
+    id: 'product-24v-lfp',
+    voltage: '24V LFP',
+    desc: 'Suitable for smaller UPS systems, DC power supplies, and light-duty backup applications. Configured as 8S LiFePO₄ cell strings.',
+    apps: ['Small UPS', 'DC backup', 'Light industrial'],
+    appLinks: [
+      { label: 'UPS & Data Centers', href: '/applications/ups-data-centers' },
+      { label: 'Marine & Industrial', href: '/applications/marine-industrial' },
+    ],
+  },
+  {
+    id: 'product-48v-lfp',
+    voltage: '48V LFP',
+    desc: 'The standard voltage platform for telecom, large UPS, and stationary storage. Compatible with standard telecom DC power plants and most commercial UPS systems.',
+    apps: ['Telecom', 'Data center UPS', 'Solar storage', 'BESS'],
+    appLinks: [
+      { label: 'Telecommunications', href: '/applications/telecommunications' },
+      { label: 'UPS & Data Centers', href: '/applications/ups-data-centers' },
+      { label: 'Solar & BESS', href: '/applications/solar-bess' },
+    ],
+  },
+  {
+    id: 'product-custom-voltage',
+    voltage: 'Custom Voltage',
+    desc: 'High-voltage packs for BESS, EV traction, and industrial applications. Configured to specific voltage, capacity, and form-factor requirements.',
+    apps: ['Electric vehicles', 'BESS', 'Industrial', 'Marine'],
+    appLinks: [
+      { label: 'Electric Mobility', href: '/applications/electric-mobility' },
+      { label: 'Solar & BESS', href: '/applications/solar-bess' },
+      { label: 'Marine & Industrial', href: '/applications/marine-industrial' },
+    ],
+  },
+];

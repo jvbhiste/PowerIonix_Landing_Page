@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PageLayout } from '@/components/site-layout';
 import { useSeo } from '@/hooks/use-seo';
+import { VOLTAGE_PLATFORMS } from '@/data/products';
 
 const CANONICAL = 'https://powerionix.com/products';
 
@@ -61,40 +62,7 @@ export default function Products() {
             </p>
 
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                {
-                  id: 'product-24v-lfp',
-                  voltage: '24V LFP',
-                  desc: 'Suitable for smaller UPS systems, DC power supplies, and light-duty backup applications. Configured as 8S LiFePO₄ cell strings.',
-                  apps: ['Small UPS', 'DC backup', 'Light industrial'],
-                  appLinks: [
-                    { label: 'UPS & Data Centers', href: '/applications/ups-data-centers' },
-                    { label: 'Marine & Industrial', href: '/applications/marine-industrial' },
-                  ],
-                },
-                {
-                  id: 'product-48v-lfp',
-                  voltage: '48V LFP',
-                  desc: 'The standard voltage platform for telecom, large UPS, and stationary storage. Compatible with standard telecom DC power plants and most commercial UPS systems.',
-                  apps: ['Telecom', 'Data center UPS', 'Solar storage', 'BESS'],
-                  appLinks: [
-                    { label: 'Telecommunications', href: '/applications/telecommunications' },
-                    { label: 'UPS & Data Centers', href: '/applications/ups-data-centers' },
-                    { label: 'Solar & BESS', href: '/applications/solar-bess' },
-                  ],
-                },
-                {
-                  id: 'product-custom-voltage',
-                  voltage: 'Custom Voltage',
-                  desc: 'High-voltage packs for BESS, EV traction, and industrial applications. Configured to specific voltage, capacity, and form-factor requirements.',
-                  apps: ['Electric vehicles', 'BESS', 'Industrial', 'Marine'],
-                  appLinks: [
-                    { label: 'Electric Mobility', href: '/applications/electric-mobility' },
-                    { label: 'Solar & BESS', href: '/applications/solar-bess' },
-                    { label: 'Marine & Industrial', href: '/applications/marine-industrial' },
-                  ],
-                },
-              ].map(({ id, voltage, desc, apps, appLinks }) => (
+              {VOLTAGE_PLATFORMS.map(({ id, voltage, desc, apps, appLinks }) => (
                 <div key={voltage} id={id} className="border border-[#202b3f]/15 bg-white p-6 scroll-mt-24">
                   <div className="font-monoish text-[10px] font-bold tracking-[.14em] text-[#ef765b]">SYSTEM</div>
                   <h3 className="mt-3 text-3xl font-medium tracking-[-.04em] text-[#202b3f]">{voltage}</h3>

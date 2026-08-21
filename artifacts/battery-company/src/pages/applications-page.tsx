@@ -1,71 +1,9 @@
-import { ArrowRight, ArrowUpRight, Building2, Factory, Radio, Truck, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PageLayout } from '@/components/site-layout';
 import { useSeo } from '@/hooks/use-seo';
+import { ALL_APPS } from '@/data/applications';
 
 const CANONICAL = 'https://powerionix.com/applications';
-
-const apps = [
-  {
-    icon: Building2,
-    slug: 'ups-data-centers',
-    area: 'UPS & Data Centers',
-    keywords: 'LiFePO4 UPS battery · Data center backup power',
-    intro:
-      'Uninterruptible power systems and data centre battery strings are among the most demanding applications for any battery technology. They sit at full charge for extended periods, must respond instantly to mains failure, and are expected to deliver full rated energy without hesitation.',
-    detail: [
-      'LiFePO₄ batteries are well-suited to this profile. Their low self-discharge means they remain ready at full charge with minimal maintenance. Fast acceptance of recharge current means they return to full capacity quickly after a discharge event. And their long cycle life — measured in thousands of cycles rather than hundreds — reduces the replacement frequency that creates operational disruption in live environments.',
-      'PowerIonix supplies 24V, 48V, and higher-voltage LFP systems for UPS applications ranging from small rack-mount configurations to large modular string installations. Systems can be configured with communication interfaces (Modbus, CANbus, RS485) for integration with UPS management software.',
-    ],
-  },
-  {
-    icon: Radio,
-    slug: 'telecommunications',
-    area: 'Telecommunications',
-    keywords: 'LiFePO4 telecom battery · 48V backup power · Tower battery',
-    intro:
-      'Telecommunications infrastructure — towers, base stations, exchange buildings, and data aggregation points — requires batteries that can operate at ambient temperatures in outdoor and semi-outdoor environments, tolerate extended float operation, and provide reliable backup for hours or days.',
-    detail: [
-      '48V LFP battery systems are the most common format for telecom backup, matching the standard supply voltage of telecom DC power plants. LFP\'s high-temperature performance advantage over NMC and lead-acid chemistries is particularly relevant for outdoor and rooftop installations in India\'s climate.',
-      'PowerIonix telecom systems include remote monitoring capability and can be configured for the extended temperature ranges required in unsealed outdoor enclosures. Battery strings can be sized and paralleled to meet specific backup hour requirements for each site.',
-    ],
-  },
-  {
-    icon: Truck,
-    slug: 'electric-mobility',
-    area: 'Automotive & Electric Mobility',
-    keywords: 'LFP battery pack · EV battery · e-rickshaw battery',
-    intro:
-      'Electric mobility applications span a wide range of voltages, form factors, and duty cycles — from light e-rickshaws and cargo vehicles to AGVs (Automated Guided Vehicles), electric forklifts, and specialty vehicles for industrial and commercial use.',
-    detail: [
-      'LFP chemistry is suitable for traction applications where safety and cycle life take priority over maximum energy density. Its thermal stability reduces the risk of thermal events in vehicle environments where the battery may be exposed to mechanical stress, vibration, and temperature variation.',
-      'PowerIonix designs and supplies traction packs and auxiliary battery systems with custom voltage and form-factor configurations. BMS design for mobility applications accounts for the additional requirements of traction loads, regenerative braking compatibility, and vibration tolerance.',
-    ],
-  },
-  {
-    icon: Factory,
-    slug: 'marine-industrial',
-    area: 'Marine & Industrial',
-    keywords: 'Marine battery LFP · Industrial battery pack · Backup power',
-    intro:
-      'Marine environments present specific challenges: high humidity, salt air, vibration, and the need for reliable backup power in situations where there is no easy access to replacement equipment. Industrial facilities have similar requirements — reliable backup power and automation support in environments that are often harsh and remote.',
-    detail: [
-      'PowerIonix marine battery systems are designed with appropriate enclosure standards and corrosion-resistant construction for marine environments. Industrial applications include backup power for control systems, automation equipment, and emergency lighting where reliable energy delivery is a safety requirement.',
-      'Custom enclosure design, IP ratings, and mounting configurations can be specified to match the installation environment.',
-    ],
-  },
-  {
-    icon: Zap,
-    slug: 'solar-bess',
-    area: 'Solar & Renewable Energy Storage',
-    keywords: 'LFP solar battery · BESS India · Battery Energy Storage System',
-    intro:
-      'The combination of falling solar generation costs and rising grid instability has created strong demand for Battery Energy Storage Systems (BESS) across India. LFP is the dominant chemistry for stationary storage due to its safety, long cycle life, and total cost of ownership over a 10–15 year system life.',
-    detail: [
-      'Behind-the-meter solar storage systems use batteries to store excess solar generation for use during evening peak demand periods or grid outage events. Grid-scale BESS installations use larger battery strings to provide frequency regulation, peak shaving, or renewable energy time-shifting services.',
-      'PowerIonix supplies LFP systems for residential, commercial, and industrial solar storage applications, as well as supporting engineering teams working on larger BESS projects with battery module and BMS specifications.',
-    ],
-  },
-];
 
 export default function ApplicationsPage() {
   useSeo({
@@ -111,7 +49,7 @@ export default function ApplicationsPage() {
         </section>
 
         {/* Application sections */}
-        {apps.map(({ icon: Icon, slug, area, keywords, intro, detail }, idx) => (
+        {ALL_APPS.map(({ icon: Icon, slug, area, keywords, intro, detail }, idx) => (
           <section
             key={slug}
             id={slug}
@@ -145,7 +83,7 @@ export default function ApplicationsPage() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-5">
-                  {detail.map((para) => (
+                  {detail.slice(0, 2).map((para) => (
                     <p key={para.slice(0, 40)} className="text-[15px] leading-7 text-[#607083]">
                       {para}
                     </p>

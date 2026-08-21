@@ -14,7 +14,9 @@ description: How the battery-company SPA was extended to a multi-page SEO-optimi
 - `index.html` — rich title/description, canonical, OG meta, Twitter meta, JSON-LD (Organization + WebSite + LocalBusiness), html lang="en-IN", smooth scroll CSS.
 
 ## Routing
-Wouter Switch in App.tsx has 7 routes. All new pages use PageLayout from site-layout.tsx.
+Wouter Switch in App.tsx has 12 routes. All new pages use PageLayout from site-layout.tsx.
+Individual application pages live under src/pages/applications/ (5 files).
+sitemap.xml lists all 12 URLs including the 5 /applications/* sub-pages.
 
 ## Key decision: <a href> vs wouter Link
 Nav uses plain `<a href>` tags for all links (both page links and hash links). Hash links like `/#technology` work naturally in-page. Page links cause a full re-render via SPA rewrite, which is fine for a static marketing site.

@@ -1,0 +1,1117 @@
+# Power Ionix Website — Complete SEO Optimization
+
+You are working on the existing Power Ionix website:
+
+**Website:** https://powerionix.com/
+**Brand:** Power Ionix
+**Business:** Manufacturer / supplier of lithium-ion and LiFePO4 (LFP) battery solutions
+**Target market:** India, initially Maharashtra and Pune, with nationwide B2B reach
+**Primary applications:** UPS, data centers, telecom, solar, BESS, industrial energy storage, marine and customized battery packs.
+
+Your task is to perform a **complete technical, on-page, semantic and structural SEO optimization of the existing website**.
+
+## CRITICAL RULE
+
+Do NOT redesign the website unnecessarily.
+
+Preserve the existing:
+
+* Brand identity
+* Logo
+* Colors
+* Typography
+* Layout style
+* Animations
+* Navigation
+* Existing functionality
+* Responsive behavior
+* Forms
+* Product presentation
+
+Make SEO improvements while maintaining the current visual appearance and user experience.
+
+Before changing anything, inspect the entire existing codebase and understand the framework, routing, components, metadata implementation, image handling, sitemap/robots configuration, and deployment structure.
+
+Do not blindly create duplicate pages or duplicate content.
+
+---
+
+# 1. FIRST: AUDIT THE EXISTING WEBSITE
+
+Before making modifications:
+
+1. Identify the framework being used.
+2. Identify whether the site is:
+
+   * React
+   * Next.js
+   * Vite
+   * static HTML
+   * another framework.
+3. Identify all routes/pages.
+4. Identify the current:
+
+   * title tags
+   * meta descriptions
+   * canonical URLs
+   * robots directives
+   * Open Graph metadata
+   * Twitter/X metadata
+   * heading structure
+   * image ALT attributes
+   * structured data
+   * sitemap
+   * robots.txt
+   * internal links
+   * broken links
+   * duplicate content
+   * thin content
+5. Check whether pages are server-rendered, statically generated or client-rendered.
+6. Check whether Google can crawl/index the important content.
+7. Check page speed and Core Web Vitals issues.
+8. Check mobile responsiveness.
+9. Check image sizes and formats.
+10. Check JavaScript that may prevent search engines from accessing important content.
+
+After the audit, implement the improvements below.
+
+---
+
+# 2. GLOBAL BRAND INFORMATION
+
+Use the following information consistently:
+
+Brand:
+
+PowerIonix
+
+Business description:
+
+PowerIonix provides lithium-ion and LiFePO4 battery solutions for critical power, energy storage and industrial applications.
+
+Primary products/applications:
+
+* LiFePO4 batteries
+* LFP battery packs
+* Lithium-ion battery packs
+* UPS batteries
+* Telecom batteries
+* Solar batteries
+* Data center batteries
+* Battery Energy Storage Systems (BESS)
+* Industrial battery solutions
+* Customized battery packs
+* Battery Management Systems where applicable
+
+Primary geography:
+
+India
+
+Priority location:
+
+Pune, Maharashtra
+
+Secondary geography:
+
+Maharashtra → India
+
+Do NOT keyword-stuff location names throughout the site.
+
+---
+
+# 3. HOMEPAGE SEO
+
+Optimize the homepage around the primary commercial keyword:
+
+**LiFePO4\Lithium Ion Battery Manufacturer \ Supplier in India**
+
+Use a natural H1 such as:
+
+LiFePO4\Lithium Ion** Battery Solutions for Critical Power & Energy Storage**
+
+Do not force the exact keyword into the H1 if it damages the design.
+
+The homepage should clearly communicate:
+
+* What Power Ionix does
+* What products it manufactures/supplies
+* LiFePO4\Lithium Ion\LFP chemistry
+* Applications
+* Industries served
+* Geographic market
+* Engineering/manufacturing capability
+* Why customers should choose Power Ionix
+* How customers can request a quotation
+
+Suggested homepage title:
+
+**LiFePO4 Battery Manufacturer \ Supplier in India | PowerIonix**
+
+Suggested meta description:
+
+**PowerIonix provides LiFePO4 lithium battery solutions for UPS, telecom, solar, data centers, BESS and industrial energy storage applications across India.**
+
+Keep the description within an appropriate search-engine-friendly length.
+
+---
+
+# 4. IMPLEMENT UNIQUE METADATA FOR EVERY PAGE
+
+Every indexable page must have:
+
+* Unique `<title>`
+* Unique meta description
+* Canonical URL
+* Open Graph title
+* Open Graph description
+* Open Graph image
+* Twitter/X card metadata
+* Appropriate robots directive
+
+Do NOT use the same title and description across every page.
+
+Use this general format:
+
+**Primary Keyword | PowerIonix**
+
+Examples:
+
+Homepage:
+
+**LiFePO4 Battery Manufacturer \ Supplier in India | PowerIonix**
+
+LiFePO4 page:
+
+**LiFePO4 Battery Manufacturer & Supplier in India | PowerIonix**
+
+UPS page:
+
+**LiFePO4 UPS Batteries for Critical Power Systems | PowerIonix**
+
+Telecom page:
+
+**LiFePO4 Telecom Batteries & Backup Power Solutions | PowerIonix**
+
+Solar page:
+
+**LiFePO4 Solar Batteries & Energy Storage Solutions | PowerIonix**
+
+BESS page:
+
+**Battery Energy Storage Systems (BESS) in India | PowerIonix**
+
+Do not make unsupported claims such as "No.1", "best", "leading" or "India's largest".
+
+---
+
+# 5. HEADING STRUCTURE
+
+Every page must have exactly one primary H1 unless there is a technically justified reason otherwise.
+
+Use a logical hierarchy:
+
+H1
+→ H2
+→ H3
+
+Do not use headings solely for visual styling.
+
+Ensure important keywords and concepts naturally occur in headings.
+
+---
+
+# 6. CREATE / OPTIMIZE CORE SEO PAGES
+
+If these pages do not already exist, create them using the existing website design system.
+
+Do NOT create duplicate pages if equivalent pages already exist.
+
+Recommended architecture:
+
+/
+
+/about/
+
+/lithium-ion-batteries/
+
+/lifepo4-batteries/
+
+/battery-packs/
+
+/ups-batteries/
+
+/telecom-batteries/
+
+/solar-batteries/
+
+/data-center-batteries/
+
+/industrial-batteries/
+
+/bess/
+
+/custom-battery-solutions/
+
+/applications/
+
+/products/
+
+/resources/
+
+/insights/
+
+/contact/
+
+Only create pages that are relevant to Power Ionix's actual business.
+
+---
+
+# 7. LITHIUM / LFP PILLAR PAGE
+
+Create or optimize:
+
+`/lifepo4-batteries/`
+
+Primary topic:
+
+LiFePO4\Lithium Ion/ LFP batteries.
+
+Include useful technical information such as:
+
+* What LiFePO4 is
+* LFP chemistry
+* Benefits
+* Safety
+* Cycle life
+* Depth of discharge
+* Charging
+* Discharging
+* BMS
+* Thermal characteristics
+* Maintenance
+* Applications
+* UPS
+* Telecom
+* Solar
+* Data centers
+* BESS
+* Industrial applications
+
+Use natural related terminology:
+
+* lithium iron phosphate
+* LiFePO4
+* LFP
+* lithium battery
+* lithium-ion battery
+* battery pack
+* battery management system
+* energy storage
+
+Do not keyword stuff.
+
+---
+
+# 8. APPLICATION PAGES
+
+Create/optimize dedicated pages for:
+
+## UPS Batteries
+
+Target concepts:
+
+* LiFePO4 UPS battery
+* lithium UPS battery
+* lithium battery for UPS
+* UPS battery replacement
+* lithium battery for critical power
+
+## Telecom Batteries
+
+Target concepts:
+
+* LiFePO4 telecom battery
+* lithium telecom battery
+* telecom backup battery
+* lithium battery for telecom infrastructure
+
+## Solar Batteries
+
+Target concepts:
+
+* LiFePO4 solar battery
+* lithium solar battery
+* solar energy storage battery
+
+## Data Center Batteries
+
+Target concepts:
+
+* lithium battery for data centers
+* LiFePO4 data center battery
+* lithium UPS battery for data centers
+
+## BESS
+
+Target concepts:
+
+* Battery Energy Storage System
+* BESS India
+* LiFePO4 BESS
+* battery energy storage solutions
+
+## Industrial Batteries
+
+Target concepts:
+
+* industrial lithium battery
+* industrial battery pack
+* LiFePO4 industrial battery
+
+Each page must contain genuinely useful content.
+
+Do NOT simply duplicate the same paragraph and change the application name.
+
+---
+
+# 9. PRODUCT SEO
+
+Every real product should have its own indexable page where appropriate.
+
+Include technical specifications such as:
+
+* Nominal voltage
+* Capacity
+* Energy
+* Chemistry
+* Cell configuration
+* BMS
+* Charge voltage
+* Discharge voltage
+* Maximum current
+* Cycle life
+* Operating temperature
+* Dimensions
+* Weight
+* IP rating where applicable
+* Communication protocols
+* Warranty
+* Certifications
+* Applications
+
+Example:
+
+**51.2V 100Ah LiFePO4 Battery**
+
+Calculate energy correctly:
+
+51.2V × 100Ah = 5.12 kWh
+
+Do not invent specifications.
+
+If specifications are unavailable, leave them as placeholders or flag them for manual completion rather than fabricating values.
+
+---
+
+# 10. INTERNAL LINKING
+
+Implement a strong internal linking structure.
+
+Examples:
+
+LiFePO4 page → UPS page
+LiFePO4 page → Telecom page
+LiFePO4 page → Solar page
+LiFePO4 page → BESS page
+
+UPS page → LiFePO4 page
+UPS page → Products
+UPS page → Battery Calculator
+UPS page → Contact
+
+Blog articles → relevant product/application pages
+
+Use descriptive anchor text.
+
+Avoid generic anchors such as:
+
+"Click here"
+
+Prefer:
+
+"Explore LiFePO4 UPS batteries"
+
+---
+
+# 11. IMAGE SEO
+
+Audit every image.
+
+For every meaningful image:
+
+* Use descriptive filenames
+* Add meaningful ALT text
+* Avoid keyword stuffing
+* Add width/height attributes where appropriate
+* Use responsive images
+* Use WebP/AVIF where supported
+* Compress images
+* Lazy-load below-the-fold images
+* Do not lazy-load the primary hero image if it negatively impacts LCP
+
+Example filename:
+
+`lifepo4-battery-pack-power-ionix.webp`
+
+Example ALT:
+
+`PowerIonix LiFePO4 battery pack for UPS applications`
+
+Do not use repetitive ALT text for every image.
+
+Decorative images should use empty ALT attributes where appropriate.
+
+---
+
+# 12. STRUCTURED DATA / SCHEMA
+
+Implement valid structured data using JSON-LD.
+
+Use appropriate schemas including:
+
+### Organization
+
+PowerIonix
+
+### WebSite
+
+PowerIonix website.
+
+### BreadcrumbList
+
+For hierarchical pages.
+
+### Product
+
+Only for actual products.
+
+Include valid information such as:
+
+* Product name
+* Description
+* Brand
+* SKU if available
+* Image
+* Offers only when real pricing/availability exists
+
+Do NOT invent:
+
+* ratings
+* reviews
+* prices
+* availability
+* certifications
+
+### FAQPage
+
+Only where FAQ content genuinely exists and complies with current Google guidelines.
+
+### LocalBusiness
+
+Only if appropriate for the actual physical business.
+
+Validate structured data before deployment.
+
+---
+
+# 13. CANONICAL URLs
+
+Every indexable page should have a self-referencing canonical URL unless there is a legitimate reason otherwise.
+
+Ensure:
+
+`https://powerionix.com/`
+
+is the preferred domain.
+
+Redirect variations appropriately:
+
+http → https
+
+www → preferred version
+
+trailing slash variations → consistent format
+
+Avoid duplicate URLs.
+
+---
+
+# 14. XML SITEMAP
+
+Create/optimize:
+
+`/sitemap.xml`
+
+Include all important canonical indexable URLs.
+
+Exclude:
+
+* admin pages
+* internal utility pages
+* duplicate URLs
+* development routes
+* noindex pages
+* unnecessary query parameters
+
+Make the sitemap dynamically update when new pages/products/blog posts are added if the framework supports it.
+
+---
+
+# 15. ROBOTS.TXT
+
+Create/optimize:
+
+`/robots.txt`
+
+Allow search engines to crawl all important public pages.
+
+Do not accidentally block:
+
+* CSS
+* JavaScript
+* images
+* important pages
+* product pages
+* blog pages
+
+Include the sitemap URL.
+
+---
+
+# 16. PAGE SPEED / CORE WEB VITALS
+
+Optimize for:
+
+* LCP
+* INP
+* CLS
+
+Specifically:
+
+* compress images
+* use modern image formats
+* minimize JavaScript
+* remove unnecessary dependencies
+* reduce render-blocking resources
+* preload only critical assets
+* lazy-load non-critical assets
+* optimize fonts
+* avoid layout shifts
+* optimize hero image
+* remove unused CSS
+* minimize third-party scripts
+
+Do not sacrifice functionality or design just to reduce page size.
+
+---
+
+# 17. MOBILE SEO
+
+Ensure the website works correctly on:
+
+* mobile
+* tablet
+* desktop
+
+Check:
+
+* font size
+* navigation
+* buttons
+* forms
+* images
+* spacing
+* tables
+* product specifications
+
+No horizontal scrolling should occur on normal mobile viewport widths.
+
+---
+
+# 18. URL STRUCTURE
+
+Use clean URLs.
+
+GOOD:
+
+`/lifepo4-batteries/`
+
+`/ups-batteries/`
+
+`/telecom-batteries/`
+
+`/solar-batteries/`
+
+`/products/51-2v-100ah-lifepo4-battery/`
+
+BAD:
+
+`/page?id=23`
+
+`/product123`
+
+`/services/new-page-2`
+
+Use lowercase, descriptive URLs.
+
+---
+
+# 19. SEO-FRIENDLY CONTENT
+
+Increase the amount of useful, crawlable text on important pages.
+
+Do not add meaningless paragraphs simply to increase word count.
+
+Every major page should answer:
+
+1. What is this?
+2. Who is it for?
+3. What problem does it solve?
+4. What are the specifications?
+5. Why use it?
+6. What applications does it support?
+7. What alternatives exist?
+8. What questions do buyers have?
+9. How can the customer request a quotation?
+
+---
+
+# 20. FAQ CONTENT
+
+Add relevant FAQs to major pages.
+
+Examples:
+
+### LiFePO4
+
+* What is a LiFePO4 battery?
+* What is the difference between LFP and lithium-ion batteries?
+* How long does a LiFePO4 battery last?
+* Is LiFePO4 safe?
+* What is the typical cycle life?
+* What is a BMS?
+
+### UPS
+
+* Can LiFePO4 batteries be used with UPS systems?
+* Can lithium batteries replace VRLA batteries?
+* How do I calculate UPS battery capacity?
+* What battery voltage is required for a UPS?
+
+### Solar
+
+* Is LiFePO4 suitable for solar energy storage?
+* What size battery do I need?
+* What is the difference between 48V and 51.2V batteries?
+
+Answers must be technically accurate.
+
+---
+
+# 21. CREATE A TECHNICAL RESOURCE CENTRE
+
+Create:
+
+`/resources/`
+
+Include where available:
+
+* Datasheets
+* Product manuals
+* Installation guides
+* Battery sizing guides
+* BMS documentation
+* Technical drawings
+* Certifications
+* Safety documentation
+* Application notes
+* White papers
+
+Do not publish confidential documents.
+
+---
+
+# 22. insights / KNOWLEDGE CENTRE
+
+Create a scalable structure:
+
+`/insight/`
+
+Potential articles:
+
+* LiFePO4 vs VRLA Batteries for UPS
+* LFP vs NMC Batteries
+* How to Calculate UPS Battery Capacity
+* 48V vs 51.2V LiFePO4 Batteries
+* What Is a Battery Management System?
+* Understanding Battery C-Rate
+* Understanding Depth of Discharge
+* Lithium Battery Safety
+* LiFePO4 Battery Charging
+* Lithium Batteries for Data Centers
+* Lithium Batteries for Telecom
+* BESS Explained
+* Lithium Battery vs Lead Acid Battery
+
+Do not publish placeholder articles.
+
+Only create the blog infrastructure now unless complete, technically accurate content can be produced from verified PowerIonix information.
+
+---
+
+# 23. LOCATION SEO
+
+PowerIonix operates in India, with Pune/Maharashtra as an important target market.
+
+Use geographic relevance naturally.
+
+Primary targets:
+
+* Pune
+* Maharashtra
+* India
+
+Do not create hundreds of thin location pages.
+
+If location pages are created, they must contain unique and useful information.
+
+Potential page:
+
+`/lifepo4-battery-manufacturer-pune/`
+
+Title:
+
+**LiFePO4 Battery Manufacturer in Pune | PowerIonix**
+
+Only make factual claims about manufacturing locations, facilities, service areas or offices that are actually true.
+
+---
+
+# 24. B2B CONVERSION SEO
+
+SEO traffic should convert into enquiries.
+
+Every major commercial page should have prominent CTAs:
+
+**Request a Quote**
+
+**Talk to an Engineer**
+
+**Request Technical Consultation**
+
+**Contact PowerIonix**
+
+Make contact forms accessible.
+
+Where appropriate, capture:
+
+* Name
+* Company
+* Email
+* Phone
+* Application
+* Required voltage
+* Required capacity
+* Quantity
+* Backup requirement
+* Message
+
+Do not make forms unnecessarily long.
+
+---
+
+# 25. OPEN GRAPH
+
+Implement proper social sharing metadata.
+
+Example:
+
+Title:
+
+**PowerIonix | **LiFePO4\Lithium Ion **Battery Solutions**
+
+Description:
+
+**LiFePO4 battery solutions for UPS, telecom, solar, data centers, BESS and industrial applications.**
+
+Use a high-quality branded OG image.
+
+---
+
+# 26. SECURITY / TRUST
+
+Ensure:
+
+* HTTPS
+* no mixed content
+* secure forms
+* no exposed API keys
+* no sensitive information in frontend source
+* no unnecessary third-party scripts
+
+Do not expose environment variables.
+
+---
+
+# 27. ANALYTICS
+
+Do NOT hard-code fake IDs.
+
+If analytics already exists:
+
+* preserve it
+* verify implementation
+
+If it does not exist, create clearly documented placeholders/configuration for:
+
+* Google Analytics 4
+* Google Search Console
+
+Do not fabricate measurement IDs.
+
+---
+
+# 28. 404 PAGE
+
+Create a useful SEO-safe 404 page.
+
+It should include:
+
+* Power Ionix branding
+* explanation
+* link to homepage
+* product links
+* application links
+* contact link
+
+Return HTTP status 404.
+
+Do not redirect every missing URL to the homepage.
+
+---
+
+# 29. REDIRECTS
+
+If existing URLs are changed:
+
+Create proper 301 redirects from old URLs to the most relevant new URL.
+
+Do not create redirect chains.
+
+Do not redirect unrelated pages.
+
+---
+
+# 30. TECHNICAL VALIDATION
+
+Before considering the task complete:
+
+Check:
+
+* Build succeeds
+* No console errors
+* No broken routes
+* No broken images
+* No broken internal links
+* All important pages load
+* Sitemap works
+* Robots.txt works
+* Canonicals are correct
+* Metadata is unique
+* H1 structure is correct
+* Schema is valid
+* Mobile layout works
+* Desktop layout works
+* Forms still work
+* Navigation still works
+
+---
+
+# 31. DO NOT DO THESE THINGS
+
+DO NOT:
+
+* keyword stuff
+* hide text
+* create invisible SEO content
+* create doorway pages
+* create hundreds of duplicate city pages
+* fabricate certifications
+* fabricate reviews
+* fabricate customer logos
+* fabricate prices
+* fabricate product specifications
+* fabricate manufacturing capacity
+* fabricate awards
+* fabricate backlinks
+* use misleading schema
+* create fake FAQ content
+* use AI-generated nonsense purely for word count
+* change the brand name
+* remove existing functionality
+* remove the existing design without reason
+
+---
+
+# 32. SEO KEYWORD STRATEGY
+
+Use these as thematic targets rather than forcing them into every page:
+
+## Core
+
+* LiFePO4 battery manufacturer India
+* LFP battery manufacturer India
+* lithium battery manufacturer India
+* lithium-ion battery manufacturer
+* LiFePO4 battery supplier
+* lithium battery pack manufacturer
+
+## UPS
+
+* LiFePO4 UPS battery
+* lithium UPS battery
+* lithium battery for UPS
+* UPS lithium battery India
+* lithium battery for data center UPS
+
+## Telecom
+
+* LiFePO4 telecom battery
+* lithium telecom battery
+* telecom backup battery
+
+## Solar
+
+* LiFePO4 solar battery
+* lithium solar battery
+* solar energy storage battery
+
+## BESS
+
+* BESS India
+* battery energy storage system
+* LiFePO4 BESS
+* energy storage battery
+
+## Product
+
+* 48V 100Ah LiFePO4 battery
+* 51.2V 100Ah LiFePO4 battery
+* LiFePO4 battery pack
+* customized lithium battery pack
+
+## Technical
+
+* LiFePO4 vs VRLA
+* LFP vs NMC
+* battery sizing
+* battery Ah calculation
+* battery kWh calculation
+* BMS
+* battery cycle life
+* depth of discharge
+
+Use semantic variations naturally.
+
+---
+
+# 33. IMPORTANT: DO NOT OVER-OPTIMIZE
+
+The goal is not to repeat:
+
+"LiFePO4 battery manufacturer India"
+
+20 times on every page.
+
+The goal is for Google to understand:
+
+**PowerIonix → lithium  batteries → LiFePO4 → industrial applications → UPS → telecom → solar → BESS → India.**
+
+Write for engineers, procurement teams, system integrators and businesses first.
+
+---
+
+# 34. FINAL IMPLEMENTATION REPORT
+
+After making the changes, provide a detailed report containing:
+
+### A. Existing SEO issues found
+
+List each issue.
+
+### B. Changes implemented
+
+List each technical change.
+
+### C. Pages created
+
+List every new route.
+
+### D. Pages modified
+
+List every modified route.
+
+### E. Metadata
+
+Provide the title and meta description for each major page.
+
+### F. Schema
+
+List each schema implemented.
+
+### G. Sitemap
+
+Confirm sitemap location.
+
+### H. Robots
+
+Confirm robots.txt location.
+
+### I. Redirects
+
+List redirects created.
+
+### J. Remaining manual actions
+
+Identify anything that requires information from the Power Ionix team.
+
+### K. SEO priorities
+
+Give the top 10 recommended actions after deployment.
+
+---
+
+# 35. MOST IMPORTANT REQUIREMENT
+
+Do not merely tell me what should be changed.
+
+**Actually modify the website code and implement the SEO improvements.**
+
+Work with the existing codebase.
+
+Before changing files, inspect the project.
+
+After changing files, run the appropriate build/test commands and fix all errors.
+
+At the end, provide:
+
+1. Summary of changes
+2. Files modified
+3. Pages created
+4. SEO metadata implemented
+5. Technical SEO implemented
+6. Build/test results
+7. Any issues that could not be automatically resolved
+8. Any information I need to provide manually
+
+The final website must remain visually consistent with the current Power Ionix design while being substantially better optimized for Google organic search, B2B lead generation and technical search intent.

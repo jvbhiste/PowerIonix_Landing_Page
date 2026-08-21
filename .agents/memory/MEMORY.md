@@ -1,0 +1,2 @@
+- [Multi-page SEO architecture](seo-multipage-architecture.md) — 6 new routed pages added; shared layout in site-layout.tsx; articles data in data/articles.ts
+- [Email routing fix](email-routing.md) — Prod still runs old build (sends to wrong address); publish resolves it. SPF DNS record also needed at GoDaddy.
